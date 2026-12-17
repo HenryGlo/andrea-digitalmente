@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Digitalmente — Una historia para tu 2027 · Masterclass 28 Dic</title>
+<meta name="description" content="Experiencia interactiva de la masterclass en vivo del lunes 28 de diciembre con Andrea Gutiérrez: Canva UGC y TikTok Shop desde la práctica real.">
+<meta name="theme-color" content="#190308">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Comienza el 2027 monetizando · Masterclass con Andrea Digitalmente">
+<meta property="og:description" content="Clase en vivo el lunes 28 de diciembre sobre Canva UGC y TikTok Shop.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/fotos/monetiza-navidad.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-r:20;--bg-g:5;--bg-b:9;
+  --floral:#FFFBF2;
+  --ivory:#FFFAD3;
+  --brick:#B2001E;
+  --crimson:#24050B;
+  --dragon:#FD3B93;
+  --flame:#FF6131;
+  --peri:#B7CAFD;
+
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1140px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:clamp(15.5px,1.05vw,17px);
+  line-height:1.65;
+  color:var(--floral);
+  background:rgb(var(--bg-r),var(--bg-g),var(--bg-b));
+  transition:background-color .75s ease;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto;display:block}
+svg{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--dragon);outline-offset:4px;border-radius:4px}
+
+/* ── Lienzo interactivo vivo detrás de toda la historia ── */
+#story-canvas{
+  position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+}
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Cabecera HUD adaptativa (cambia de oscuro a claro según capítulo!) ── */
+.hud{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  padding:14px clamp(16px,4vw,40px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  transition:color .5s var(--ease);
+}
+.hud::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(20,3,7,.58),transparent);
+  transition:opacity .5s;
+}
+body.is-light .hud{color:var(--crimson)}
+body.is-light .hud::before{background:linear-gradient(180deg,rgba(255,251,242,.88),transparent)}
+
+.hud-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;flex:0 1 auto}
+.hud-logo-dark,.hud-logo-light{height:clamp(18px,2vw,24px);width:auto;max-width:100%;object-fit:contain;transition:opacity .4s}
+.hud-logo-dark{display:none}
+body.is-light .hud-logo-light{display:none}
+body.is-light .hud-logo-dark{display:block}
+
+.hud-chapter{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;
+  padding:6px 13px;border-radius:999px;
+  background:rgba(255,251,242,.1);border:1px solid rgba(255,251,242,.2);
+  backdrop-filter:blur(14px);
+  font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  transition:background .45s,border-color .45s,color .45s;
+}
+body.is-light .hud-chapter{
+  background:rgba(38,4,11,.06);border-color:rgba(38,4,11,.14);color:var(--crimson);
+}
+.hud-chapter b{color:var(--dragon);font-weight:700}
+
+.hud-cta{
+  display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 16px;border-radius:999px;
+  text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  white-space:nowrap;flex:none;
+  background:var(--floral);color:var(--crimson);
+  transition:background .35s,color .35s,transform .25s var(--ease);
+}
+.hud-cta:hover{transform:translateY(-1px);background:var(--ivory)}
+body.is-light .hud-cta{background:var(--crimson);color:var(--floral)}
+body.is-light .hud-cta:hover{background:var(--brick)}
+@media(max-width:640px){
+  .hud{padding:10px 14px;gap:8px}
+  .hud-logo-dark,.hud-logo-light{height:15px;width:auto}
+  .hud-chapter{padding:5px 10px;font-size:10px;letter-spacing:.06em}
+  .hud-chapter span.ch-name{display:none}
+  .hud-cta{min-height:38px;padding:0 12px;font-size:10.5px;letter-spacing:.05em}
+}
+
+/* Rail vertical de capítulos (escritorio derecha) */
+.chapter-rail{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:85;
+  display:none;flex-direction:column;gap:10px;
+}
+@media(min-width:960px){.chapter-rail{display:flex}}
+.rail-dot{
+  width:10px;height:10px;border-radius:999px;padding:0;border:1.5px solid rgba(255,251,242,.5);
+  background:transparent;cursor:pointer;position:relative;
+  transition:height .35s var(--ease),background .35s,border-color .35s;
+}
+.rail-dot.is-active{height:30px;background:var(--dragon);border-color:var(--dragon)}
+body.is-light .rail-dot{border-color:rgba(38,4,11,.35)}
+body.is-light .rail-dot.is-active{background:var(--brick);border-color:var(--brick)}
+
+/* ── Estructura de Capítulos a Pantalla Completa ── */
+main{position:relative;z-index:2}
+.chapter{
+  min-height:92svh;
+  display:flex;align-items:center;
+  padding:clamp(84px,10vh,120px) 0 clamp(64px,8vh,96px);
+  position:relative;
+}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(20px,5vw,44px)}
+
+.chapter.is-light{color:var(--crimson)}
+.chapter.is-dark{color:var(--floral)}
+
+/* Tipografía profesional: Sans geométrica nítida + DM Serif Italic solo en 1 palabra acento */
+.ch-label{
+  display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;
+  font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ivory);opacity:.82;
+}
+.ch-label::before{content:"";width:24px;height:1.5px;background:currentColor}
+.is-light .ch-label{color:var(--brick);opacity:1}
+
+h1,h2,h3{font-family:var(--sans);font-weight:800;margin:0;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,78px)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ivory)}
+.is-light em{color:var(--brick)}
+
+/* Botones sedosos */
+.s-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:52px;padding:0 28px;border-radius:999px;border:1px solid transparent;
+  font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),color .3s,border-color .3s;
+}
+.s-btn > *{position:relative;z-index:2}
+.s-btn svg{transition:transform .3s var(--ease)}
+.s-btn:hover svg{transform:translateX(4px)}
+
+.s-btn-glow{
+  background:var(--floral);color:var(--crimson);
+  box-shadow:0 18px 40px -12px rgba(253,59,147,.5);
+}
+.s-btn-glow::before{
+  content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(120deg,var(--dragon),var(--flame));
+  transform:translateY(102%);transition:transform .42s var(--ease);
+}
+.s-btn-glow:hover{color:#fff;transform:translateY(-2px)}
+.s-btn-glow:hover::before{transform:translateY(0)}
+
+.s-btn-dark{
+  background:var(--crimson);color:var(--floral);
+  box-shadow:0 16px 34px -14px rgba(38,4,11,.45);
+}
+.s-btn-dark::before{
+  content:"";position:absolute;inset:0;z-index:1;background:var(--brick);
+  transform:translateY(102%);transition:transform .42s var(--ease);
+}
+.s-btn-dark:hover{color:var(--ivory);transform:translateY(-2px)}
+.s-btn-dark:hover::before{transform:translateY(0)}
+
+.s-btn-ghost{background:rgba(255,251,242,.08);color:var(--floral);border-color:rgba(255,251,242,.28);backdrop-filter:blur(10px)}
+.s-btn-ghost:hover{background:rgba(255,251,242,.18);border-color:var(--ivory)}
+.s-btn-ghost-dark{background:transparent;color:var(--crimson);border-color:rgba(38,4,11,.25)}
+.s-btn-ghost-dark:hover{background:rgba(38,4,11,.06);border-color:var(--crimson)}
+
+/* ── CAPÍTULO 01: PRÓLOGO CINEMÁTICO (PORTAL 3D + ESCENARIO CURVO + RECORTE GIGANTE) ── */
+#cap-1{
+  padding:clamp(74px,9vh,104px) 0 clamp(26px,3.5vh,42px);
+  flex-direction:column;justify-content:space-between;overflow:clip;
+}
+.c1-bg-word{
+  position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:0;
+  font-family:var(--serif);font-style:italic;font-size:clamp(110px,22vw,310px);
+  line-height:.85;white-space:nowrap;color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,250,211,.09);
+  pointer-events:none;user-select:none;
+  animation:bgDrift 14s ease-in-out infinite alternate;
+}
+@keyframes bgDrift{
+  from{transform:translate(-52%,-50%) scale(.98)}
+  to{transform:translate(-48%,-52%) scale(1.04)}
+}
+
+.c1-head{
+  position:relative;z-index:5;text-align:center;max-width:1040px;margin:0 auto;
+}
+.c1-kicker{
+  display:inline-flex;align-items:center;gap:12px;margin:0 0 14px;
+  font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,250,211,.82);
+}
+.c1-kicker::before,.c1-kicker::after{content:"";width:22px;height:1px;background:rgba(255,250,211,.4)}
+
+.c1-title{
+  font-size:clamp(36px,6.2vw,84px);font-weight:800;line-height:1;letter-spacing:-.04em;margin:0;
+}
+.mask-ln{display:block;overflow:hidden;padding-bottom:.06em}
+.mask-ln > span{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1.05s var(--ease),opacity .85s var(--ease)}
+.chapter.is-in .mask-ln > span{transform:none;opacity:1}
+.chapter.is-in .mask-ln:nth-child(2) > span{transition-delay:.14s}
+.c1-title .shine{color:var(--ivory)}
+
+/* Escenario 3D curvo: Portal luminoso central + 2 paneles laterales angulados en perspectiva */
+.c1-stage{
+  position:relative;z-index:4;width:100%;max-width:1120px;margin:clamp(14px,2.4vh,28px) auto 0;
+  perspective:1300px;display:grid;place-items:end center;
+  min-height:clamp(310px,44svh,450px);
+}
+.c1-trio{
+  position:relative;width:100%;display:flex;align-items:flex-end;justify-content:center;
+  gap:clamp(12px,2.8vw,34px);transform-style:preserve-3d;
+  transition:transform .25s ease-out;
+}
+
+/* Paneles cinematográficos laterales con ángulo 3D */
+.c1-wing{
+  position:relative;width:clamp(150px,22vw,260px);aspect-ratio:3/4;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,250,211,.28);background:var(--crimson);
+  box-shadow:0 32px 64px -20px rgba(0,0,0,.78);
+  opacity:0;transition:transform 1.1s var(--ease),opacity .95s var(--ease),border-color .3s;
+  flex:none;margin-bottom:24px;
+}
+.c1-wing img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .8s var(--ease)}
+.c1-wing:hover img{transform:scale(1.07)}
+.c1-wing::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 50%,rgba(25,3,8,.82) 100%);
+}
+.c1-wing figcaption{
+  position:absolute;left:14px;right:14px;bottom:12px;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory);
+}
+.c1-wing-l{transform:translateX(40px) rotateY(28deg) scale(.9)}
+.c1-wing-r{transform:translateX(-40px) rotateY(-28deg) scale(.9)}
+.chapter.is-in .c1-wing-l{opacity:.95;transform:rotateY(18deg) translateY(-10px);transition-delay:.22s}
+.chapter.is-in .c1-wing-r{opacity:.95;transform:rotateY(-18deg) translateY(-10px);transition-delay:.3s}
+.c1-wing:hover{border-color:var(--dragon)}
+
+/* Portal luminoso central con recorte gigante de Andrea saliendo hacia adelante */
+.c1-portal{
+  position:relative;z-index:5;width:clamp(240px,32vw,370px);flex:none;
+  display:grid;place-items:end center;
+}
+.c1-arch{
+  position:absolute;left:8%;right:8%;bottom:0;top:12%;z-index:0;
+  border-radius:999px 999px 22px 22px;
+  background:
+    radial-gradient(75% 65% at 50% 34%,rgba(253,59,147,.62),rgba(178,0,30,.52) 55%,rgba(25,3,8,.85) 100%);
+  border:1.5px solid rgba(255,250,211,.36);
+  box-shadow:0 0 90px -10px rgba(253,59,147,.55),inset 0 0 40px rgba(255,250,211,.18);
+  animation:archGlow 5s ease-in-out infinite alternate;
+}
+@keyframes archGlow{
+  from{box-shadow:0 0 70px -12px rgba(253,59,147,.45),inset 0 0 32px rgba(255,250,211,.14)}
+  to{box-shadow:0 0 110px -6px rgba(255,97,49,.6),inset 0 0 50px rgba(255,250,211,.26)}
+}
+.c1-ring-orbit{display:none}
+
+.c1-cutout{
+  position:relative;z-index:3;width:100%;height:auto;max-height:min(440px,48svh);
+  object-fit:contain;object-position:bottom center;
+  filter:drop-shadow(0 28px 42px rgba(0,0,0,.72));
+  transform:translateY(48px) scale(.94);opacity:0;
+  transition:transform 1.05s cubic-bezier(.16,1,.3,1) .14s,opacity .9s var(--ease) .14s;
+}
+.chapter.is-in .c1-cutout{transform:none;opacity:1}
+
+/* Botón cristal flotante para el video de Andrea sobre el portal */
+.c1-vid-float{
+  position:absolute;right:-16px;bottom:24px;z-index:6;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px 8px 8px;border-radius:999px;
+  background:rgba(25,3,8,.82);border:1px solid rgba(255,250,211,.42);
+  backdrop-filter:blur(14px);color:var(--floral);cursor:pointer;font-family:var(--sans);
+  box-shadow:0 20px 44px -10px rgba(0,0,0,.7);
+  transition:transform .3s var(--ease),background .25s,border-color .25s;
+}
+.c1-vid-float:hover{transform:translateY(-3px) scale(1.04);background:var(--brick);border-color:var(--ivory)}
+.c1-play-ic{
+  width:38px;height:38px;border-radius:50%;background:var(--ivory);color:var(--crimson);
+  display:grid;place-items:center;padding-left:3px;flex:none;
+  box-shadow:0 0 0 0 rgba(255,250,211,.55);animation:ringPulse 2.4s infinite;
+}
+@keyframes ringPulse{
+  0%{box-shadow:0 0 0 0 rgba(255,250,211,.5)}
+  70%{box-shadow:0 0 0 14px rgba(255,250,211,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,250,211,0)}
+}
+.c1-vid-float b{display:block;font-size:12px;font-weight:600;line-height:1.15;text-align:left;color:var(--ivory)}
+.c1-vid-float span.sub{display:block;font-size:10px;opacity:.8;text-align:left}
+
+/* Barra cinematográfica de acción al pie del Hero */
+.c1-foot-bar{
+  position:relative;z-index:7;width:100%;max-width:780px;margin:clamp(14px,2.2vh,22px) auto 0;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;
+}
+.c1-price-note{
+  font-size:13px;color:rgba(255,251,242,.82);display:inline-flex;align-items:baseline;gap:6px;
+}
+.c1-price-note strong{font-family:var(--sans);font-size:24px;color:var(--ivory);font-weight:800;letter-spacing:-.02em;line-height:1}
+
+.scroll-cue{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,251,242,.66);
+  text-decoration:none;transition:color .25s;
+}
+.scroll-cue:hover{color:var(--ivory)}
+.scroll-cue i{
+  width:18px;height:1px;background:var(--ivory);display:block;
+  animation:cueDrop 1.8s ease-in-out infinite;
+}
+@keyframes cueDrop{0%,100%{transform:scaleX(.5);opacity:.4}50%{transform:scaleX(1);opacity:1}}
+
+@media(max-width:780px){
+  #cap-1{min-height:auto;padding:106px 0 38px;justify-content:flex-start}
+  .c1-bg-word{top:52%;font-size:clamp(108px,32vw,160px)}
+  .c1-kicker{font-size:10px;letter-spacing:.16em;margin-bottom:10px}
+  .c1-stage{min-height:0;margin-top:20px}
+  .c1-trio{gap:8px;align-items:flex-end}
+  .c1-wing{width:clamp(80px,22vw,126px);border-radius:14px;margin-bottom:12px}
+  .c1-wing figcaption{font-size:7.5px;left:7px;right:7px;bottom:7px;letter-spacing:.05em;white-space:nowrap}
+  .c1-wing figcaption span:last-child{display:none}
+  .c1-portal{width:clamp(178px,49vw,236px)}
+  .c1-vid-float{left:50%;right:auto;transform:translateX(-50%);bottom:10px;white-space:nowrap;padding:6px 14px 6px 6px}
+  .c1-vid-float:hover{transform:translateX(-50%) translateY(-2px)}
+  .c1-play-ic{width:32px;height:32px}
+  .c1-foot-bar{flex-direction:column;gap:10px;margin-top:18px}
+  .c1-foot-bar .s-btn{width:100%;padding:0 16px;font-size:11.5px;letter-spacing:.04em;white-space:nowrap}
+  .scroll-cue{display:none}
+}
+
+/* ── CAPÍTULO 02: EL GIRO (Texto cinético que se ilumina + Baraja de fotos que se abre) ── */
+.c2-wrap{text-align:center}
+.kinetic-text{
+  font-family:var(--sans);font-weight:700;letter-spacing:-.03em;font-size:clamp(28px,4.2vw,52px);line-height:1.14;
+  max-width:24ch;margin:0 auto clamp(34px,5vw,56px);
+}
+.k-word{
+  display:inline-block;opacity:.22;transform:translateY(10px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease),color .5s;
+}
+.k-word.is-lit{opacity:1;transform:none}
+.k-word.is-hi.is-lit{color:var(--ivory);font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+
+/* Baraja de 3 fotos reales que se despliega en abanico al entrar! */
+.fan-deck{
+  position:relative;display:flex;justify-content:center;align-items:center;
+  min-height:clamp(260px,36vw,380px);max-width:860px;margin:0 auto;
+}
+.fan-card{
+  width:clamp(165px,24vw,260px);aspect-ratio:3/4;border-radius:20px;overflow:hidden;
+  border:2px solid rgba(255,250,211,.35);background:var(--crimson);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+  position:absolute;
+  transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity .9s var(--ease),z-index 0s;
+  cursor:pointer;
+}
+.fan-card img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.fan-card span{
+  position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:999px;
+  background:rgba(25,3,8,.78);backdrop-filter:blur(8px);color:var(--ivory);
+  font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+}
+.fan-card:nth-child(1){transform:translateX(0) rotate(0deg) scale(.86);opacity:0;z-index:1}
+.fan-card:nth-child(2){transform:translateY(28px) scale(.9);opacity:0;z-index:3}
+.fan-card:nth-child(3){transform:translateX(0) rotate(0deg) scale(.86);opacity:0;z-index:2}
+
+.chapter.is-in .fan-card:nth-child(1){transform:translateX(clamp(-250px,-22vw,-100px)) rotate(-11deg) translateY(14px);opacity:1;transition-delay:.22s}
+.chapter.is-in .fan-card:nth-child(2){transform:translateY(-8px) scale(1.04);opacity:1;transition-delay:.1s}
+.chapter.is-in .fan-card:nth-child(3){transform:translateX(clamp(100px,22vw,250px)) rotate(11deg) translateY(14px);opacity:1;transition-delay:.32s}
+.fan-card:hover,.fan-card.is-picked{z-index:10!important;transform:translateY(-18px) scale(1.1) rotate(0deg)!important}
+
+@media(max-width:640px){
+  .fan-deck{min-height:240px}
+  .fan-card{width:142px;border-radius:16px}
+  .chapter.is-in .fan-card:nth-child(1){transform:translateX(-92px) rotate(-10deg) translateY(14px)}
+  .chapter.is-in .fan-card:nth-child(3){transform:translateX(92px) rotate(10deg) translateY(14px)}
+}
+
+/* ── CAPÍTULO 03: LA MASTERCLASS (Transición luminosa + 4 tarjetas en cascada 3D) ── */
+.c3-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:clamp(26px,4vw,42px)}
+.c3-cd{
+  display:inline-flex;gap:8px;padding:10px 14px;border-radius:16px;
+  background:rgba(255,251,242,.75);border:1px solid rgba(38,4,11,.12);backdrop-filter:blur(10px);
+}
+.c3-cd div{min-width:46px;text-align:center}
+.c3-cd b{display:block;font-family:var(--sans);font-weight:800;font-size:21px;line-height:1;color:var(--brick);font-variant-numeric:tabular-nums}
+.c3-cd span{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6D424B}
+
+.c3-cards{display:grid;gap:16px;margin-bottom:28px}
+@media(min-width:760px){.c3-cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.c3-cards{grid-template-columns:repeat(4,1fr)}}
+
+.s-card{
+  background:rgba(255,255,255,.84);backdrop-filter:blur(14px);
+  border:1px solid rgba(38,4,11,.1);border-radius:22px;padding:24px;
+  box-shadow:0 20px 44px -26px rgba(38,4,11,.22);
+  opacity:0;transform:translateY(38px) rotateX(10deg);
+  transition:transform .85s var(--ease),opacity .75s var(--ease),border-color .3s,box-shadow .3s;
+}
+.chapter.is-in .s-card{opacity:1;transform:none}
+.chapter.is-in .s-card:nth-child(2){transition-delay:.1s}
+.chapter.is-in .s-card:nth-child(3){transition-delay:.2s}
+.chapter.is-in .s-card:nth-child(4){transition-delay:.3s}
+.s-card:hover{transform:translateY(-6px)!important;border-color:var(--dragon);box-shadow:0 26px 52px -22px rgba(178,0,30,.28)}
+.s-card .n{font-family:var(--serif);font-style:italic;font-size:32px;color:var(--dragon);line-height:1;display:block;margin-bottom:14px}
+.s-card h3{font-family:var(--sans);font-size:17px;font-weight:700;margin-bottom:8px;color:var(--crimson)}
+.s-card p{margin:0;font-size:14px;color:#5E3B43;line-height:1.55}
+
+.c3-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 26px;border-radius:22px;
+  background:var(--crimson);color:var(--floral);
+  box-shadow:0 26px 56px -22px rgba(38,4,11,.5);
+}
+.c3-bar-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
+.c3-bar-info b{font-family:var(--sans);font-weight:800;font-size:34px;letter-spacing:-.03em;color:var(--ivory);line-height:1}
+.c3-bar-info span{font-size:13.5px;opacity:.88}
+
+/* ── CAPÍTULO 04: QUIÉN ES ANDREA (Revelado por cortina + Count-up) ── */
+.c4-grid{display:grid;gap:clamp(28px,5vw,60px);align-items:center}
+@media(min-width:900px){.c4-grid{grid-template-columns:.96fr 1.04fr}}
+.curtain-img{
+  position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-width:460px;margin-inline:auto;
+  box-shadow:0 34px 72px -26px rgba(38,4,11,.35);
+  clip-path:inset(100% 0 0 0 round 26px);
+  transition:clip-path 1.15s cubic-bezier(.16,1,.3,1);
+}
+.chapter.is-in .curtain-img{clip-path:inset(0 0 0 0 round 26px)}
+.curtain-img img{width:100%;height:100%;object-fit:cover;object-position:center 16%;transform:scale(1.1);transition:transform 1.4s var(--ease)}
+.chapter.is-in .curtain-img img{transform:scale(1)}
+
+.c4-stat{
+  margin-top:24px;padding:18px 22px;border-radius:20px;
+  background:rgba(255,255,255,.78);border:1px solid rgba(38,4,11,.1);
+  display:inline-flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+}
+.c4-stat b{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;font-size:clamp(34px,4vw,48px);color:var(--brick);line-height:1;font-variant-numeric:tabular-nums}
+.c4-stat span{font-size:13px;font-weight:600;color:#5E3B43}
+.c4-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.c4-pills span{
+  padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.8);
+  border:1px solid rgba(38,4,11,.12);font-size:13px;font-weight:600;color:var(--crimson);
+}
+
+/* ── CAPÍTULO 05: CASO REAL YOLI Y CAROLINA (Spotlight cinematográfico) ── */
+.c5-grid{display:grid;gap:clamp(28px,5vw,56px);align-items:center}
+@media(min-width:880px){.c5-grid{grid-template-columns:1.1fr .9fr}}
+.c5-big{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;font-size:clamp(28px,3.6vw,46px);line-height:1.14;margin:0 0 18px}
+.c5-card{
+  background:rgba(255,251,242,.06);border:1px solid rgba(255,250,211,.22);
+  border-radius:24px;padding:20px;backdrop-filter:blur(12px);
+}
+.c5-vid{
+  aspect-ratio:16/10;border-radius:16px;border:1px dashed rgba(255,250,211,.34);
+  background:radial-gradient(circle at 50% 40%,rgba(253,59,147,.25),rgba(25,3,8,.6));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  text-align:center;padding:20px;margin-bottom:16px;
+}
+.c5-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.c5-badge{padding:6px 13px;border-radius:999px;background:var(--dragon);color:#fff;font-size:12px;font-weight:700}
+
+/* ── CAPÍTULO 06: LA PUERTA DE ENERO (Tarjeta interactiva desbloqueable!) ── */
+.c6-center{max-width:740px;margin-inline:auto;text-align:center}
+.unlock-card{
+  margin:30px auto 0;border-radius:28px;padding:clamp(28px,4.5vw,48px);
+  background:rgba(255,251,242,.12);border:1.5px solid rgba(255,250,211,.36);
+  backdrop-filter:blur(16px);position:relative;overflow:hidden;
+  transition:background .5s var(--ease),transform .4s var(--ease),box-shadow .5s;
+}
+.unlock-card.is-unlocked{
+  background:rgba(255,251,242,.96);color:var(--crimson);border-color:var(--ivory);
+  box-shadow:0 34px 80px -20px rgba(0,0,0,.45);
+}
+.unlock-btn{
+  margin-top:20px;min-height:48px;padding:0 24px;border-radius:999px;
+  border:1.5px solid var(--ivory);background:transparent;color:var(--ivory);
+  font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:.3s var(--ease);
+}
+.unlock-btn:hover{background:var(--ivory);color:var(--crimson);transform:scale(1.04)}
+.unlock-reveal{display:none;margin-top:18px;animation:popReveal .65s var(--ease) both}
+.unlock-card.is-unlocked .unlock-reveal{display:block}
+.unlock-card.is-unlocked .unlock-locked{display:none}
+@keyframes popReveal{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+
+/* ── CAPÍTULO 07: TU DECISIÓN — FORMULARIO LISTA CALIFICADA ── */
+.c7-card{
+  max-width:820px;margin-inline:auto;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(18px);
+  border:1px solid rgba(38,4,11,.14);border-radius:28px;
+  padding:clamp(24px,4.5vw,46px);
+  box-shadow:0 32px 70px -26px rgba(38,4,11,.24);
+}
+.c7-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;
+  padding-bottom:20px;border-bottom:1px solid rgba(38,4,11,.1);margin-bottom:24px;
+}
+.c7-price{text-align:right}
+@media(max-width:619px){.c7-price{text-align:left}}
+.c7-price b{display:block;font-family:var(--sans);font-weight:800;letter-spacing:-.03em;font-size:34px;color:var(--brick);line-height:1}
+.c7-price span{font-size:11.5px;color:#5E3B43;text-transform:uppercase;letter-spacing:.08em}
+
+.form-grid{display:grid;gap:16px}
+@media(min-width:620px){.form-grid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1 / -1}
+.field label,.field .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E3B43}
+.field input,.field select{
+  min-height:48px;padding:10px 14px;border-radius:12px;
+  border:1.5px solid rgba(38,4,11,.16);background:var(--floral);
+  font-family:var(--sans);font-size:15px;color:var(--crimson);transition:border-color .2s;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--dragon);background:#fff}
+.wa-row{display:grid;grid-template-columns:108px 1fr;gap:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;cursor:pointer}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills span{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+  border:1.5px solid rgba(38,4,11,.18);background:#fff;font-size:13.5px;color:var(--crimson);transition:.2s;
+}
+.pills input:checked + span{background:var(--crimson);border-color:var(--crimson);color:var(--ivory)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#5E3B43;cursor:pointer}
+.consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--dragon);flex:none}
+.exits{display:grid;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(38,4,11,.1)}
+@media(min-width:620px){.exits{grid-template-columns:1.15fr .85fr}}
+.mc-status{margin-top:16px;padding:14px 18px;border-radius:12px;font-size:14px;font-weight:600}
+.mc-status.is-ok{background:#E8F8EE;color:#0E5A2E;border:1px solid #96DFB2}
+.mc-status.is-error{background:#FFE7EC;color:var(--brick);border:1px solid #F7A5B5}
+.mc-status.is-loading{background:var(--ivory);color:var(--crimson)}
+
+.foot{
+  position:relative;z-index:2;padding:36px 0 clamp(88px,10vw,56px);
+  border-top:1px solid rgba(38,4,11,.12);color:#5E3B43;
+}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.foot-logo{height:22px;width:auto}
+.foot-links{display:flex;gap:18px;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--brick)}
+.foot-legal{width:100%;margin-top:18px;padding-top:14px;border-top:1px solid rgba(38,4,11,.1);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* Barra inferior móvil adaptativa */
+.mobile-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  background:rgba(25,3,8,.9);color:var(--floral);backdrop-filter:blur(16px);
+  border-top:1px solid rgba(255,251,242,.15);
+  padding:11px 16px calc(11px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  transform:translateY(110%);opacity:0;pointer-events:none;transition:.4s var(--ease);
+}
+.mobile-dock.is-shown{transform:none;opacity:1;pointer-events:auto}
+body.is-light .mobile-dock{background:rgba(255,251,242,.92);color:var(--crimson);border-top-color:rgba(38,4,11,.12)}
+.mobile-dock b{display:block;font-family:var(--sans);font-weight:800;font-size:22px;line-height:1}
+.mobile-dock span{font-size:10px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.mobile-dock .s-btn{min-height:44px;padding:0 18px;font-size:11.5px;flex:1;max-width:240px}
+@media(min-width:860px){.mobile-dock{display:none}}
+
+.prop-bar{
+  position:fixed;left:16px;bottom:16px;z-index:85;display:flex;align-items:center;gap:4px;
+  padding:5px 7px;border-radius:999px;background:rgba(25,3,8,.9);color:var(--floral);
+  border:1px solid rgba(255,251,242,.18);font-size:11px;font-weight:600;
+}
+.prop-bar a{text-decoration:none;padding:4px 9px;border-radius:999px;color:rgba(255,251,242,.75)}
+.prop-bar a.active{background:var(--dragon);color:#fff}
+@media(max-width:859px){
+  html{scroll-padding-top:106px}
+  .hud{top:34px}
+  .chapter{padding-top:112px}
+  .prop-bar{
+    top:0;left:0;right:0;bottom:auto;height:34px;border-radius:0;
+    justify-content:center;gap:6px;padding:0 12px;opacity:1;
+    border:0;border-bottom:1px solid rgba(255,251,242,.14);
+    background:rgba(25,3,8,.96);
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-snap-type:none}
+  *{animation:none!important;transition:none!important}
+  .mask-ln > span,.c1-frame,.s-card,.fan-card,.k-word{opacity:1!important;transform:none!important}
+  .curtain-img{clip-path:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="story-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="hud-brand" href="#cap-1" aria-label="Andrea Digitalmente">
+    <img class="hud-logo-light" src="../assets/logos/logo-blanco-horizontal.webp" alt="Andrea Digitalmente" width="218" height="24">
+    <img class="hud-logo-dark" src="../assets/logos/logo-horizontal.svg" alt="Andrea Digitalmente" width="218" height="24">
+  </a>
+  <div class="hud-chapter" aria-live="polite">
+    <b id="hud-num">01 / 07</b>
+    <span class="ch-name" id="hud-name">El punto de partida</span>
+  </div>
+  <a class="hud-cta" href="#registro">Reservar · $37</a>
+</header>
+
+<nav class="chapter-rail" aria-label="Capítulos de la historia">
+  <button class="rail-dot is-active" type="button" data-go="cap-1" aria-label="Capítulo 1"></button>
+  <button class="rail-dot" type="button" data-go="cap-2" aria-label="Capítulo 2"></button>
+  <button class="rail-dot" type="button" data-go="cap-3" aria-label="Capítulo 3"></button>
+  <button class="rail-dot" type="button" data-go="cap-4" aria-label="Capítulo 4"></button>
+  <button class="rail-dot" type="button" data-go="cap-5" aria-label="Capítulo 5"></button>
+  <button class="rail-dot" type="button" data-go="cap-6" aria-label="Capítulo 6"></button>
+  <button class="rail-dot" type="button" data-go="registro" aria-label="Capítulo 7"></button>
+</nav>
+
+<main>
+  <!-- CAPÍTULO 01: PRÓLOGO CINEMÁTICO — PORTAL 3D + ESCENARIO CURVO -->
+  <section id="cap-1" class="chapter is-dark is-in" data-hero data-ch="01 / 07" data-name="Prólogo · 2027" data-bg="25,3,8" data-mode="dark" data-orb="#FD3B93,#B2001E,#FF6131">
+    <span class="c1-bg-word" aria-hidden="true">2027</span>
+
+    <div class="wrap">
+      <div class="c1-head">
+        <p class="c1-kicker">Lunes 28 de diciembre · En vivo</p>
+        <h1 class="c1-title">
+          <span class="mask-ln"><span>De ver redes</span></span>
+          <span class="mask-ln"><span>a <em>monetizar</em> tu <span class="shine">2027.</span></span></span>
+        </h1>
+      </div>
+
+      <div class="c1-stage">
+        <div class="c1-trio" id="c1-trio">
+          <figure class="c1-wing c1-wing-l" style="margin:0 0 24px">
+            <img src="../assets/fotos/studio-dji.webp" alt="Andrea grabando en su estudio con DJI" width="1080" height="810" fetchpriority="high">
+            <figcaption><span>Canva UGC</span><span>01</span></figcaption>
+          </figure>
+
+          <div class="c1-portal">
+            <div class="c1-arch" aria-hidden="true"></div>
+            <div class="c1-ring-orbit" aria-hidden="true"></div>
+            <img class="c1-cutout" src="../assets/fotos/cutout-rosa.webp" alt="Andrea Gutiérrez — Andrea Digitalmente" width="1200" height="1200" fetchpriority="high">
+            <button class="c1-vid-float" type="button" data-video-modal-open data-poster="../assets/fotos/studio-micro.webp" aria-label="Ver video de presentación de Andrea">
+              <span class="c1-play-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              <span><b>Ver video de Andrea</b><span class="sub">&lt; 5 min · Dale play</span></span>
+            </button>
+          </div>
+
+          <figure class="c1-wing c1-wing-r" style="margin:0 0 24px">
+            <img src="../assets/fotos/monetiza-navidad.webp" alt="Andrea con sudadera Monetiza tus redes" width="810" height="1080" fetchpriority="high">
+            <figcaption><span>TikTok Shop</span><span>02</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="c1-foot-bar">
+        <a class="s-btn s-btn-glow" href="#registro">
+          <span>Quiero mi lugar en la masterclass</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="c1-price-note"><strong>$37</strong> USD · pago único</span>
+        <a class="scroll-cue" href="#cap-2"><i></i><span>Desliza la historia</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 02: EL GIRO (Texto cinético + Baraja de fotos que se abre) -->
+  <section id="cap-2" class="chapter is-dark" data-ch="02 / 07" data-name="El giro" data-bg="96,4,26" data-mode="dark" data-orb="#FF6131,#FD3B93,#FFFAD3">
+    <div class="wrap c2-wrap">
+      <p class="ch-label" style="justify-content:center">Capítulo 02 · El giro</p>
+      <p class="kinetic-text" id="kinetic-copy">
+        No necesitas miles de seguidores. No necesitas equipo caro. Necesitas habilidades prácticas que hoy ya generan ingresos reales.
+      </p>
+
+      <div class="fan-deck" aria-label="Andrea creando contenido real">
+        <div class="fan-card">
+          <img src="../assets/fotos/ugc-rhode.webp" alt="Contenido Canva UGC real" width="810" height="1080" loading="lazy">
+          <span>Canva UGC</span>
+        </div>
+        <div class="fan-card">
+          <img src="../assets/fotos/studio-dji.webp" alt="Andrea grabando en estudio con cámara DJI" width="1080" height="810" loading="lazy">
+          <span>Práctica real</span>
+        </div>
+        <div class="fan-card">
+          <img src="../assets/fotos/ugc-skincare.webp" alt="Contenido TikTok Shop" width="810" height="1080" loading="lazy">
+          <span>TikTok Shop</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 03: LA MASTERCLASS (Transición a luz cálida + 4 tarjetas 3D) -->
+  <section id="cap-3" class="chapter is-light" data-ch="03 / 07" data-name="La masterclass" data-bg="255,251,242" data-mode="light" data-orb="#FD3B93,#B7CAFD,#FFFAD3">
+    <div class="wrap">
+      <div class="c3-top">
+        <div>
+          <p class="ch-label">Capítulo 03 · Lunes 28 de diciembre</p>
+          <h2>Comienza el <em>2027</em> monetizando.</h2>
+        </div>
+        <div class="c3-cd" data-countdown aria-label="Cuenta regresiva">
+          <div><b data-cd="d">00</b><span>Días</span></div>
+          <div><b data-cd="h">00</b><span>Hrs</span></div>
+          <div><b data-cd="m">00</b><span>Min</span></div>
+          <div><b data-cd="s">00</b><span>Seg</span></div>
+        </div>
+      </div>
+
+      <div class="c3-cards">
+        <article class="s-card"><span class="n">01</span><h3>Canva UGC paso a paso</h3><p>Cómo crear contenido útil para marcas desde tu teléfono o portátil sin experiencia previa.</p></article>
+        <article class="s-card"><span class="n">02</span><h3>TikTok Shop desde cero</h3><p>Cómo recomendar productos con naturalidad y generar comisiones reales sin parecer anuncio.</p></article>
+        <article class="s-card"><span class="n">03</span><h3>Tu mapa claro 2027</h3><p>Qué hacer primero, qué evitar y cómo dejar de improvisar con información suelta.</p></article>
+        <article class="s-card"><span class="n">04</span><h3>Grabación + bonos</h3><p>Te quedas con la grabación completa, los bonos de la clase y ventaja exclusiva en enero.</p></article>
+      </div>
+
+      <div class="c3-bar">
+        <div class="c3-bar-info">
+          <b>$37 <small style="font-family:var(--sans);font-size:14px">USD</small></b>
+          <span>Pago único · Clase en vivo (hora por confirmar) + grabación + bonos</span>
+        </div>
+        <a class="s-btn s-btn-glow" href="#registro">
+          <span>Quiero mi lugar</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 04: QUIÉN ES ANDREA (Cortina fotográfica + Count-up) -->
+  <section id="cap-4" class="chapter is-light" data-ch="04 / 07" data-name="Andrea Gutiérrez" data-bg="237,242,255" data-mode="light" data-orb="#B7CAFD,#FD3B93,#FF6131">
+    <div class="wrap c4-grid">
+      <div class="curtain-img">
+        <img src="../assets/andrea-retrato.webp" alt="Andrea Gutiérrez — Andrea Digitalmente" width="576" height="1024" loading="lazy">
+      </div>
+      <div>
+        <p class="ch-label">Capítulo 04 · Quién te guía</p>
+        <h2>Hola, soy Andrea Gutiérrez. <em>Práctica real</em>, cero humo.</h2>
+        <p style="margin:20px 0 14px;color:#5E3B43;max-width:48ch">
+          Enseño a personas hispanohablantes que pasan horas en redes a empezar a generar ingresos reales con habilidades prácticas como <strong>Canva UGC y TikTok Shop</strong>.
+        </p>
+        <p style="margin:0;color:#5E3B43;max-width:48ch">
+          Acompaño de cerca a mis alumnas y nunca vendo falsas expectativas: te muestro lo que aplico cada día.
+        </p>
+        <div class="c4-stat">
+          <b data-countup="130000" data-prefix="+$">+$130.000</b>
+          <span>USD facturados con sus redes sociales</span>
+        </div>
+        <div class="c4-pills">
+          <span>Enseñanza 100 % práctica</span>
+          <span>Acompañamiento cercano</span>
+          <span>Sin falsas promesas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 05: CASO REAL — YOLI Y CAROLINA -->
+  <section id="cap-5" class="chapter is-dark" data-ch="05 / 07" data-name="Alumnas reales" data-bg="38,4,11" data-mode="dark" data-orb="#FFFAD3,#FD3B93,#B2001E">
+    <div class="wrap c5-grid">
+      <div>
+        <p class="ch-label">Capítulo 05 · Resultados reales</p>
+        <p class="c5-big">
+          Yoli y Carolina empezaron en España y hoy superan los <em data-countup="1500" data-prefix="$" data-suffix=" USD al mes">$1.500 USD al mes</em> con Canva UGC.
+        </p>
+        <p style="color:rgba(255,251,242,.78);max-width:46ch;margin:0">
+          Sin fórmulas mágicas: aprendieron la habilidad desde cero, la aplicaron paso a paso y construyeron un ingreso real desde sus redes.
+        </p>
+      </div>
+      <div class="c5-card">
+        <div class="c5-vid">
+          <span class="c1-play-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <strong style="font-family:var(--serif);font-size:22px;font-weight:400">Video testimonio · Yoli y Carolina</strong>
+          <span style="font-size:12px;opacity:.76">Espacio listo para cargar el video en <code>TESTIMONIOS/</code></span>
+        </div>
+        <div class="c5-foot">
+          <div><b style="display:block;color:var(--ivory)">Yoli y Carolina</b><span style="font-size:12.5px;opacity:.76">España · Canva UGC</span></div>
+          <span class="c5-badge">+$1.500 USD / mes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 06: LA PUERTA DE ENERO (Tarjeta desbloqueable interactiva) -->
+  <section id="cap-6" class="chapter is-dark" data-ch="06 / 07" data-name="Beneficio enero" data-bg="156,12,56" data-mode="dark" data-orb="#FFFAD3,#FF6131,#FD3B93">
+    <div class="wrap c6-center">
+      <p class="ch-label" style="justify-content:center">Capítulo 06 · Solo para asistentes</p>
+      <h2>Quien entra el 28 de diciembre desbloquea algo más en <em>enero</em>.</h2>
+
+      <div class="unlock-card" id="unlock-card">
+        <div class="unlock-locked">
+          <p style="margin:0;font-size:16px;opacity:.92">Toca para revelar el beneficio reservado a quienes entren a la masterclass.</p>
+          <button class="unlock-btn" type="button" id="unlock-btn">Desbloquear beneficio de enero ✦</button>
+        </div>
+        <div class="unlock-reveal">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brick)">Beneficio desbloqueado</span>
+          <h3 style="margin:10px 0 12px;font-size:clamp(28px,3.2vw,40px);color:var(--crimson)">Descuento especial para el lanzamiento de mi academia en enero.</h3>
+          <p style="margin:0 auto 22px;max-width:46ch;color:#5E3B43">Todas las personas que se inscriban a la clase en vivo del lunes 28 de diciembre tendrán acceso preferente y precio especial en enero.</p>
+          <a class="s-btn s-btn-dark" href="#registro">
+            <span>Quiero mi lugar en la masterclass</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 07: TU DECISIÓN — LISTA CALIFICADA -->
+  <section id="registro" class="chapter is-light" data-ch="07 / 07" data-name="Reserva tu lugar" data-bg="255,251,242" data-mode="light" data-orb="#FD3B93,#FF6131,#B7CAFD">
+    <div class="wrap">
+      <div class="c7-card">
+        <div class="c7-head">
+          <div>
+            <p class="ch-label">Capítulo 07 · Tu lugar</p>
+            <h2>Reserva ahora tu entrada.</h2>
+          </div>
+          <div class="c7-price"><b>$37</b><span>USD · pago único</span></div>
+        </div>
+
+        <form data-mc-form id="story-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="sb-nombre">Nombre</label><input id="sb-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="given-name" required></div>
+            <div class="field"><label for="sb-correo">Correo electrónico</label><input id="sb-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required></div>
+            <div class="field">
+              <label for="sb-wa">WhatsApp con prefijo</label>
+              <div class="wa-row">
+                <select name="whatsapp_prefijo" aria-label="Prefijo de país" required>
+                  <option value="+34">+34 ES</option><option value="+1">+1 US/DO</option><option value="+52">+52 MX</option>
+                  <option value="+57">+57 CO</option><option value="+58">+58 VE</option><option value="+54">+54 AR</option>
+                  <option value="+56">+56 CL</option><option value="+51">+51 PE</option><option value="+507">+507 PA</option>
+                </select>
+                <input id="sb-wa" name="whatsapp" type="tel" placeholder="600 000 000" required>
+              </div>
+            </div>
+            <div class="field"><label for="sb-ig">Usuario de Instagram</label><input id="sb-ig" name="instagram" type="text" placeholder="@tuusuario" required></div>
+            <div class="field"><label for="sb-pais">País</label><input id="sb-pais" name="pais" type="text" placeholder="España, México, Colombia…" required></div>
+            <div class="field"><label for="sb-tz">Zona horaria</label><input id="sb-tz" name="zona_horaria" type="text" placeholder="Europe/Madrid" required></div>
+            <div class="field full">
+              <span class="lbl">¿Ya ganas dinero con tus redes?</span>
+              <div class="pills">
+                <label><input type="radio" name="ya_gana_dinero" value="No" required><span>Todavía no</span></label>
+                <label><input type="radio" name="ya_gana_dinero" value="Menos de 500 USD al mes"><span>Menos de $500 USD/mes</span></label>
+                <label><input type="radio" name="ya_gana_dinero" value="Más de 500 USD al mes"><span>Más de $500 USD/mes</span></label>
+              </div>
+            </div>
+            <div class="field full">
+              <span class="lbl">¿Qué te interesa más aprender?</span>
+              <div class="pills">
+                <label><input type="radio" name="interes" value="Canva UGC" required><span>Canva UGC</span></label>
+                <label><input type="radio" name="interes" value="TikTok Shop"><span>TikTok Shop</span></label>
+                <label><input type="radio" name="interes" value="Ambas"><span>Ambas</span></label>
+              </div>
+            </div>
+            <div class="field full">
+              <label class="consent"><input type="checkbox" name="consentimiento" required><span>Acepto recibir el acceso a la masterclass, el link de pago y recordatorios por correo y WhatsApp de Andrea Digitalmente.</span></label>
+            </div>
+          </div>
+
+          <div class="exits">
+            <button class="s-btn s-btn-dark" type="submit" data-submit-mode="pagar_ahora"><span>Reservar y pagar ahora ($37)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="s-btn s-btn-ghost-dark" type="submit" data-submit-mode="recibir_link"><span>Guardar y recibir link</span></button>
+          </div>
+          <div class="mc-status" data-form-status role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <img class="foot-logo" src="../assets/logos/logo-horizontal.svg" alt="Andrea Digitalmente" width="165" height="22" loading="lazy">
+      <div class="foot-links">
+        <a href="https://www.instagram.com/andreadigitalmente/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@andreadigitalmente" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61589657245956" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Andrea Digitalmente · Todos los derechos reservados.</span>
+      <span>Aviso legal y política de privacidad · Datos fiscales pendientes de confirmación.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-dock" data-sticky-cta>
+  <div><b>$37</b><span>28 dic · En vivo</span></div>
+  <a class="s-btn s-btn-glow" href="#registro"><span>Quiero mi lugar</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+
+<nav class="prop-bar" aria-label="Cambiar propuesta">
+  <a href="../propuestas.html">Propuestas</a>
+  <a href="../propuesta-a/">A</a>
+  <a class="active" href="../propuesta-b/">B</a>
+  <a href="../propuesta-c/">C</a>
+</nav>
+
+<script src="../assets/mc-core.js"></script>
+<script>
+(function () {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── 1. TEXTO CINÉTICO PALABRA POR PALABRA (Capítulo 02) ── */
+  const kEl = document.getElementById("kinetic-copy");
+  const HI = new Set(["habilidades", "prácticas", "ingresos", "reales."]);
+  if (kEl) {
+    const words = kEl.textContent.trim().split(/\s+/);
+    kEl.innerHTML = words.map(function (w, i) {
+      const hi = HI.has(w.toLowerCase()) ? " is-hi" : "";
+      return '<span class="k-word' + hi + '" style="transition-delay:' + (i * 45) + 'ms">' + w + "</span> ";
+    }).join("");
+  }
+
+  /* ── 2. MOTOR DE CAPÍTULOS + TRANSICIÓN DE ATMÓSFERA ── */
+  const chapters = Array.from(document.querySelectorAll(".chapter"));
+  const dots = Array.from(document.querySelectorAll(".rail-dot"));
+  const hudNum = document.getElementById("hud-num");
+  const hudName = document.getElementById("hud-name");
+  let activeOrbs = ["#FD3B93", "#B2001E", "#FF6131"];
+  let isLightMode = false;
+
+  function activateChapter(ch) {
+    ch.classList.add("is-in");
+    if (ch.id === "cap-2") {
+      ch.querySelectorAll(".k-word").forEach(function (w) { w.classList.add("is-lit"); });
+    }
+    const rgb = ch.getAttribute("data-bg");
+    if (rgb) {
+      const parts = rgb.split(",");
+      document.documentElement.style.setProperty("--bg-r", parts[0]);
+      document.documentElement.style.setProperty("--bg-g", parts[1]);
+      document.documentElement.style.setProperty("--bg-b", parts[2]);
+    }
+    isLightMode = ch.getAttribute("data-mode") === "light";
+    document.body.classList.toggle("is-light", isLightMode);
+    const orbs = ch.getAttribute("data-orb");
+    if (orbs) activeOrbs = orbs.split(",");
+    if (hudNum) hudNum.textContent = ch.getAttribute("data-ch") || "";
+    if (hudName) hudName.textContent = ch.getAttribute("data-name") || "";
+
+    const idx = chapters.indexOf(ch);
+    dots.forEach(function (d, i) { d.classList.toggle("is-active", i === idx); });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const chObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) activateChapter(en.target);
+      });
+    }, { threshold: 0.42 });
+    chapters.forEach(function (c) { chObs.observe(c); });
+  }
+
+  dots.forEach(function (d) {
+    d.addEventListener("click", function () {
+      const target = document.getElementById(d.getAttribute("data-go"));
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  /* Inclinación 3D interactiva del escenario curvo del Hero */
+  const trio = document.getElementById("c1-trio");
+  const cap1 = document.getElementById("cap-1");
+  if (trio && cap1 && !reduced && matchMedia("(hover: hover)").matches) {
+    cap1.addEventListener("pointermove", function (e) {
+      const r = cap1.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      trio.style.transform = "rotateY(" + (nx * 10).toFixed(2) + "deg) rotateX(" + (-ny * 6).toFixed(2) + "deg)";
+    });
+    cap1.addEventListener("pointerleave", function () {
+      trio.style.transform = "";
+    });
+  }
+
+  /* Baraja interactiva en móvil/escritorio */
+  document.querySelectorAll(".fan-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      const was = card.classList.contains("is-picked");
+      document.querySelectorAll(".fan-card").forEach(function (c) { c.classList.remove("is-picked"); });
+      if (!was) card.classList.add("is-picked");
+    });
+  });
+
+  /* Tarjeta desbloqueable de enero + pulso de chispas en el canvas */
+  const uCard = document.getElementById("unlock-card");
+  const uBtn = document.getElementById("unlock-btn");
+  let burstFn = null;
+  if (uCard && uBtn) {
+    uBtn.addEventListener("click", function (e) {
+      uCard.classList.add("is-unlocked");
+      if (burstFn) burstFn(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 22);
+    });
+  }
+
+  /* Count-up animado */
+  if (!reduced && "IntersectionObserver" in window) {
+    const cObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        cObs.unobserve(el);
+        const end = Number(el.getAttribute("data-countup") || 0);
+        const pre = el.getAttribute("data-prefix") || "";
+        const suf = el.getAttribute("data-suffix") || "";
+        const t0 = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / 1300);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = pre + Math.round(end * eased).toLocaleString("es-ES") + suf;
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll("[data-countup]").forEach(function (el) { cObs.observe(el); });
+  }
+
+  /* ── 3. FONDO INTERACTIVO EN CANVAS (Auroras vivas + Chispas de marca + Estela táctil/mouse) ── */
+  const canvas = document.getElementById("story-canvas");
+  if (!canvas || reduced) return;
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, dpr = 1;
+  const ptr = { x: -999, y: -999, active: false };
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const count = W < 640 ? 28 : 48;
+  const sparks = Array.from({ length: count }, function () {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: -0.25 - Math.random() * 0.45,
+      size: 2.5 + Math.random() * 5.5,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.015,
+      ci: Math.floor(Math.random() * 3),
+      alpha: 0.25 + Math.random() * 0.45
+    };
+  });
+
+  const bursts = [];
+  burstFn = function (x, y, n) {
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+      const sp = 2.2 + Math.random() * 4.5;
+      bursts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        size: 4 + Math.random() * 6,
+        life: 1, ci: i % 3
+      });
+    }
+  };
+
+  window.addEventListener("pointermove", function (e) {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
+  }, { passive: true });
+  window.addEventListener("pointerdown", function (e) {
+    burstFn(e.clientX, e.clientY, 8);
+  }, { passive: true });
+  window.addEventListener("pointerleave", function () { ptr.active = false; });
+
+  function drawStar(x, y, r, rot, color, a) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const ang = (i * Math.PI) / 2;
+      const nx = Math.cos(ang) * r;
+      const ny = Math.sin(ang) * r;
+      const mx = Math.cos(ang + Math.PI / 4) * (r * 0.28);
+      const my = Math.sin(ang + Math.PI / 4) * (r * 0.28);
+      if (i === 0) ctx.moveTo(nx, ny);
+      else ctx.lineTo(nx, ny);
+      ctx.lineTo(mx, my);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let t = 0;
+  function loop() {
+    t += 0.006;
+    ctx.clearRect(0, 0, W, H);
+
+    /* 3 orbes de aurora reactivos al capítulo + puntero */
+    const orbAlpha = isLightMode ? 0.16 : 0.24;
+    for (let i = 0; i < 3; i++) {
+      const ox = W * (0.2 + i * 0.3) + Math.sin(t * (0.9 + i * 0.3) + i * 2) * (W * 0.12);
+      const oy = H * (0.28 + (i % 2) * 0.42) + Math.cos(t * (0.8 + i * 0.2) + i) * (H * 0.1);
+      const rad = Math.max(W, H) * 0.38;
+      const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, rad);
+      g.addColorStop(0, activeOrbs[i % activeOrbs.length]);
+      g.addColorStop(1, "transparent");
+      ctx.save();
+      ctx.globalAlpha = orbAlpha;
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    /* Foco interactivo suave del puntero/dedo */
+    if (ptr.active) {
+      const pg = ctx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, 200);
+      pg.addColorStop(0, activeOrbs[0]);
+      pg.addColorStop(1, "transparent");
+      ctx.save();
+      ctx.globalAlpha = isLightMode ? 0.14 : 0.22;
+      ctx.fillStyle = pg;
+      ctx.fillRect(ptr.x - 200, ptr.y - 200, 400, 400);
+      ctx.restore();
+    }
+
+    /* Estrellas de marca flotantes con atracción suave */
+    for (let i = 0; i < sparks.length; i++) {
+      const s = sparks[i];
+      if (ptr.active) {
+        const dx = ptr.x - s.x, dy = ptr.y - s.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 28000 && d2 > 40) {
+          s.x += dx * 0.012;
+          s.y += dy * 0.012;
+        }
+      }
+      s.x += s.vx;
+      s.y += s.vy;
+      s.rot += s.vr;
+      if (s.y < -20) { s.y = H + 20; s.x = Math.random() * W; }
+      if (s.x < -20) s.x = W + 20;
+      if (s.x > W + 20) s.x = -20;
+      drawStar(s.x, s.y, s.size, s.rot, activeOrbs[s.ci % activeOrbs.length], isLightMode ? s.alpha * 0.72 : s.alpha);
+    }
+
+    /* Chispas de clic / toque / desbloqueo */
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx; b.y += b.vy;
+      b.vx *= 0.95; b.vy *= 0.95;
+      b.life -= 0.025;
+      if (b.life <= 0) { bursts.splice(i, 1); continue; }
+      drawStar(b.x, b.y, b.size * b.life, b.life * 3, activeOrbs[b.ci % activeOrbs.length], b.life);
+    }
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+</body>
+</html>

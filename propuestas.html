@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Propuestas · Andrea Digitalmente · Masterclass 28 Dic</title>
+<meta name="description" content="Tres direcciones creativas para la landing de la masterclass del 28 de diciembre de Andrea Digitalmente.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B2001E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floral:#FFFBF2;--ivory:#FFFAD3;--brick:#B2001E;--crimson:#3A030E;
+  --dragon:#FD3B93;--flame:#FF6131;--peri:#B7CAFD;--muted:#6B414B;
+  --serif:'DM Serif Display',Georgia,serif;--sans:'Poppins',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--floral);color:var(--crimson);
+  font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dragon);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin-inline:auto;padding:clamp(36px,6vw,72px) clamp(18px,4vw,36px)}
+.top-brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:clamp(26px,4vw,42px)}
+.top-brand img{height:30px;width:auto}
+.badge{
+  padding:7px 14px;border-radius:999px;background:var(--ivory);
+  border:1.5px solid rgba(178,0,30,.18);font-size:11.5px;font-weight:800;color:var(--brick);
+  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+}
+h1{font-size:clamp(34px,5.2vw,60px);font-weight:900;line-height:1.02;letter-spacing:-.025em;margin:0 0 14px;max-width:18ch}
+h1 i{font-family:var(--serif);font-weight:400;color:var(--dragon)}
+.intro{max-width:62ch;color:var(--muted);margin:0;font-size:16.5px}
+
+.grid{display:grid;gap:22px;margin-top:clamp(30px,5vw,48px)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.card{
+  display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden;
+  text-decoration:none;border:2px solid rgba(58,3,14,.12);
+  box-shadow:0 2px 4px rgba(58,3,14,.04),0 22px 48px -22px rgba(58,3,14,.25);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s;
+}
+.card:hover{
+  transform:translateY(-8px);border-color:var(--dragon);
+  box-shadow:0 28px 60px -22px rgba(178,0,30,.36);
+}
+.preview{height:230px;position:relative;overflow:hidden;display:grid;place-items:center;padding:22px;isolation:isolate}
+.preview span{position:relative;z-index:2;font-family:var(--serif);font-style:italic;font-size:32px;line-height:1.05;text-align:center}
+
+/* Miniatura A: Estudio luminoso + ticket + sticker */
+.pa .preview{
+  background:radial-gradient(60% 70% at 20% 20%,rgba(253,59,147,.22),transparent 65%),
+             radial-gradient(60% 70% at 85% 80%,rgba(183,202,253,.55),transparent 65%),
+             var(--ivory);
+  color:var(--crimson);
+}
+.pa .preview .mini-ticket{
+  position:absolute;right:18px;bottom:16px;padding:8px 13px;border-radius:12px;
+  background:var(--brick);color:var(--ivory);font-family:var(--sans);font-style:normal;
+  font-size:11px;font-weight:800;transform:rotate(-5deg);box-shadow:0 12px 24px -8px rgba(58,3,14,.45);
+}
+.pa .preview img.st{position:absolute;left:16px;top:14px;width:82px;transform:rotate(-8deg)}
+
+/* Miniatura B: Portada editorial oscura */
+.pb .preview{
+  background:radial-gradient(60% 70% at 75% 30%,rgba(253,59,147,.42),transparent 65%),
+             linear-gradient(150deg,#2B030B 0%,#B2001E 100%);
+  color:var(--ivory);
+}
+.pb .preview .mini-bar{
+  position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;
+  font-family:var(--sans);font-style:normal;font-size:10px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;opacity:.8;border-bottom:1px solid rgba(255,250,211,.25);padding-bottom:8px;
+}
+.pb .preview img.st{position:absolute;right:16px;bottom:14px;width:86px;transform:rotate(8deg)}
+
+/* Miniatura C: Modo Creadora móvil interactivo */
+.pc .preview{
+  background:linear-gradient(145deg,#ECF1FF 0%,#FFFBF2 50%,#FFE3F0 100%);
+  color:var(--crimson);
+}
+.pc .preview .mini-phone{
+  position:absolute;right:20px;bottom:-12px;width:74px;height:122px;border-radius:16px;
+  background:var(--crimson);padding:5px;transform:rotate(7deg);box-shadow:0 18px 30px -10px rgba(58,3,14,.45);
+}
+.pc .preview .mini-phone i{display:block;width:100%;height:100%;border-radius:11px;background:linear-gradient(160deg,var(--dragon),var(--flame))}
+.pc .preview .mini-pill{
+  position:absolute;left:18px;top:18px;padding:6px 12px;border-radius:999px;
+  background:var(--dragon);color:#fff;font-family:var(--sans);font-style:normal;font-size:10.5px;font-weight:800;
+}
+
+.body{padding:24px 24px 26px;flex:1;display:flex;flex-direction:column}
+.letra{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brick);margin:0 0 6px}
+.card h2{font-size:23px;font-weight:800;margin:0 0 10px;line-height:1.1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags i{
+  font-style:normal;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--floral);border:1px solid rgba(58,3,14,.14);color:var(--muted);
+}
+.card p{font-size:14.5px;color:var(--muted);margin:0 0 20px;flex:1}
+.ver{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font-weight:800;font-size:14px;color:var(--brick);
+}
+.ver svg{transition:transform .25s var(--ease)}
+.card:hover .ver svg{transform:translateX(5px)}
+
+.nota{
+  margin-top:36px;padding:22px 26px;border-radius:22px;
+  background:var(--ivory);border:1.5px solid rgba(178,0,30,.18);
+  font-size:14.5px;color:var(--muted);max-width:86ch;
+}
+.nota strong{color:var(--crimson)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top-brand">
+    <img src="assets/logos/logo-horizontal.svg" alt="Andrea Digitalmente" width="225" height="30">
+    <span class="badge">Masterclass 28 de diciembre · 3 propuestas</span>
+  </div>
+
+  <h1>Tres formas de hacer que digan <i>¡wow!</i></h1>
+  <p class="intro">
+    Mismo objetivo, misma identidad oficial de <strong>Andrea Digitalmente</strong> y la energía táctil de <strong>Crea y Monetiza</strong> — en tres direcciones de arte distintas. Todas cumplen el doc v0.2: cero menciones a Autobot, cero branding de Quick Cash Academy, sin marcas de terceros, listas para el video del 21-dic y con captura de UTM + lista calificada de dos salidas.
+  </p>
+
+  <div class="grid">
+    <a class="card pa" href="propuesta-a/">
+      <div class="preview">
+        <img class="st" src="assets/stickers/nuevo-rosa.webp" alt="" aria-hidden="true">
+        <span>El Mural<br>Vivo 3D</span>
+        <span class="mini-ticket">PASE · $37 USD</span>
+      </div>
+      <div class="body">
+        <p class="letra">Propuesta A</p>
+        <h2>El Mural Vivo 3D</h2>
+        <div class="tags"><i>Cutout en capas</i><i>Paralaje 3D</i><i>Ticket holográfico</i></div>
+        <p>Hero cinematográfico en capas: tipografía monumental detrás de Andrea en recorte gigante, 4 polaroids reales orbitando con paralaje interactivo al mouse, reproductor flotante y dock de conversión + ticket 3D abajo.</p>
+        <span class="ver">Abrir Propuesta A <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+
+    <a class="card pb" href="propuesta-b/">
+      <div class="preview">
+        <div class="mini-bar"><span>01 / 07</span><span>28 Dic</span></div>
+        <span>Storytelling<br>7 Capítulos</span>
+        <img class="st" src="assets/stickers/nuevo-azul.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="body">
+        <p class="letra">Propuesta B</p>
+        <h2>Storytelling en 7 Capítulos</h2>
+        <div class="tags"><i>Canvas interactivo</i><i>Scroll por capítulos</i><i>Muchas animaciones</i></div>
+        <p>Cada scroll te lleva a un nuevo capítulo a pantalla completa mientras el fondo interactivo (auroras + estrellas de marca + chispas al tocar) cambia de color y atmósfera en vivo, con texto cinético, baraja de fotos y tarjeta desbloqueable de enero.</p>
+        <span class="ver">Abrir Propuesta B <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+
+    <a class="card pc" href="propuesta-c/">
+      <div class="preview">
+        <span class="mini-pill">EN VIVO · 28 DIC</span>
+        <span>Póster de<br>Estudio</span>
+        <div class="mini-phone" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="body">
+        <p class="letra">Propuesta C</p>
+        <h2>Póster de Estudio</h2>
+        <div class="tags"><i>Bricolage + Inter</i><i>Retícula suiza</i><i>Cero look IA</i></div>
+        <p>Diseño gráfico contemporáneo estilo estudio de Barcelona/Madrid: tipografía <code>Bricolage Grotesque</code> + <code>Inter</code> + <code>JetBrains Mono</code>, retícula de líneas limpias 1px, visor fotográfico a sangre y temario en filas gráficas interactivas.</p>
+        <span class="ver">Abrir Propuesta C <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </div>
+
+  <p class="nota">
+    <strong>Qué queda listo para sustituir en 5 minutos cuando Nathaly y Andrea confirmen:</strong> copy final de la landing, ID del video de YouTube (21-dic), video testimonio de Yoli y Carolina, hora exacta del 28-dic, link de pasarela de pago + webhook del CRM en <code>assets/mc-core.js</code>, Meta Pixel ID, dominio propio y datos legales (España). La barra flotante inferior para cambiar entre A/B/C se retira al elegir la ganadora.
+  </p>
+</main>
+</body>
+</html>

@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterclass en vivo 28 de diciembre · Andrea Digitalmente</title>
+<meta name="description" content="Aprende Canva UGC y TikTok Shop desde la práctica real con Andrea Gutiérrez. Clase en vivo el lunes 28 de diciembre con grabación, bonos y beneficio especial para enero.">
+<meta name="theme-color" content="#B2001E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Comienza el 2027 monetizando · Masterclass con Andrea Digitalmente">
+<meta property="og:description" content="Clase en vivo el lunes 28 de diciembre sobre Canva UGC y TikTok Shop. Sin teoría vacía ni falsas promesas.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="../assets/andrea-retrato.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationEvent",
+  "name": "Masterclass en vivo: Comienza el 2027 monetizando",
+  "startDate": "2026-12-28T19:00:00+01:00",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "organizer": { "@type": "Person", "name": "Andrea Gutiérrez · Andrea Digitalmente" },
+  "offers": { "@type": "Offer", "price": "37", "priceCurrency": "USD" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floral:#FFFBF2;
+  --ivory:#FFFAD3;
+  --brick:#B2001E;
+  --crimson:#3A030E;
+  --dragon:#FD3B93;
+  --flame:#FF6131;
+  --peri:#B7CAFD;
+  --peri-soft:#E7EEFF;
+  --rose-soft:#FFE3F0;
+
+  --bg:var(--floral);
+  --ink:var(--crimson);
+  --muted:#6D424B;
+  --line:rgba(58,3,14,.11);
+
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Poppins',system-ui,-apple-system,sans-serif;
+
+  --r:26px;
+  --r-s:16px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:0 2px 4px rgba(58,3,14,.05),0 18px 42px -18px rgba(178,0,30,.24);
+  --shadow-lg:0 4px 10px rgba(58,3,14,.06),0 32px 72px -28px rgba(58,3,14,.38);
+  --wrap:1160px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:clamp(15.5px,1.08vw,17px);
+  line-height:1.62;
+  color:var(--ink);
+  background:var(--bg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+svg{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dragon);outline-offset:3px;border-radius:8px}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(18px,4vw,34px)}
+.sec{padding-block:clamp(60px,7.5vw,108px);position:relative;overflow:clip}
+
+/* ── Navegación ── */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--brick);color:var(--floral);padding:12px 20px;font-weight:700;text-decoration:none;
+}
+.skip:focus{left:0}
+
+.nav{
+  position:sticky;top:0;z-index:90;
+  background:color-mix(in srgb,var(--floral) 88%,transparent);
+  backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  max-width:var(--wrap);margin-inline:auto;
+  padding:12px clamp(18px,4vw,34px);
+}
+.nav-logo{height:clamp(22px,2.2vw,28px);width:auto}
+.nav-links{display:none;gap:4px;align-items:center}
+@media(min-width:860px){.nav-links{display:flex}}
+.nav-links a{
+  text-decoration:none;font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;
+  color:var(--muted);transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:var(--rose-soft);color:var(--brick)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;
+  padding:0 18px;border-radius:10px;text-decoration:none;
+  background:var(--dragon);color:#fff;
+  font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.nav-cta:hover{transform:translateY(-1px);background:var(--crimson)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--dragon),var(--flame),var(--brick))}
+
+/* ── Tipografía y botones ── */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;
+  font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brick);
+}
+.eyebrow .spark{width:16px;height:16px;flex:none}
+
+h1,h2,h3{margin:0 0 .45em;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,4.9vw,64px);font-weight:800}
+h2{font-size:clamp(28px,4vw,50px);font-weight:800}
+h3{font-size:clamp(19px,2vw,24px);font-weight:700}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--dragon)}
+.it-brick{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--brick)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;padding:13px 26px;border-radius:12px;border:1.5px solid transparent;
+  font-family:var(--sans);font-weight:600;font-size:14.5px;letter-spacing:.005em;
+  text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),color .3s,border-color .3s;
+}
+.btn > *{position:relative;z-index:2}
+.btn-pri{
+  background:var(--dragon);color:#fff;border-color:var(--dragon);
+  box-shadow:0 14px 30px -14px rgba(253,59,147,.75);
+}
+.btn-pri::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:var(--crimson);
+  transform:translateY(102%);
+  transition:transform .38s cubic-bezier(.16,1,.3,1);
+}
+.btn-pri:hover{
+  transform:translateY(-2px);border-color:var(--crimson);color:var(--ivory);
+  box-shadow:0 18px 36px -14px rgba(58,3,14,.5);
+}
+.btn-pri:hover::before{transform:translateY(0)}
+.btn-pri:active{transform:translateY(0)}
+.btn-pri svg{transition:transform .3s var(--ease)}
+.btn-pri:hover svg{transform:translate(3px,-3px)}
+
+.btn-dark{
+  background:var(--crimson);color:var(--floral);
+  box-shadow:0 14px 28px -14px rgba(58,3,14,.5);
+}
+.btn-dark:hover{transform:translateY(-2px);background:var(--brick)}
+
+.btn-ghost{
+  background:transparent;color:var(--crimson);border-color:rgba(58,3,14,.22);
+}
+.btn-ghost:hover{background:var(--ivory);border-color:var(--crimson);color:var(--crimson)}
+
+/* ── HERO A: Mural Vivo en 3D ── */
+.hero{
+  position:relative;overflow:clip;isolation:isolate;
+  min-height:min(900px,calc(100svh - 68px));
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(20px,2.8vw,34px) 0 0;
+}
+.hero::before{
+  content:"";position:absolute;inset:-25% -15%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(38% 36% at 14% 22%,rgba(253,59,147,.24),transparent 62%),
+    radial-gradient(40% 36% at 86% 20%,rgba(183,202,253,.56),transparent 60%),
+    radial-gradient(50% 42% at 50% 78%,rgba(255,250,211,.98),transparent 62%),
+    radial-gradient(32% 32% at 78% 72%,rgba(255,97,49,.2),transparent 60%);
+  filter:blur(22px);
+  animation:auraBreath 12s ease-in-out infinite alternate;
+}
+@keyframes auraBreath{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-2.5%,2%,0) scale(1.09)}
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(440px 440px at var(--mx,50%) var(--my,45%),rgba(253,59,147,.16),transparent 70%);
+}
+
+.sparkle-burst{
+  position:absolute;pointer-events:none;z-index:20;
+  width:18px;height:18px;transform:translate(-50%,-50%) scale(0);
+  animation:sparkBurst .75s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes sparkBurst{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.2) rotate(0deg)}
+  50%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(90deg)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)*1.3),calc(-50% + var(--dy)*1.3)) scale(.2) rotate(180deg)}
+}
+
+.hero-head-block{
+  position:relative;z-index:10;text-align:center;
+  max-width:1160px;width:100%;margin:0 auto;padding-inline:clamp(16px,4vw,34px);
+}
+.ed-rail{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;
+  padding:0 0 14px;margin-bottom:clamp(14px,2.2vw,24px);
+  border-bottom:1.5px solid rgba(58,3,14,.14);
+  font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brick);
+  animation:popIn .7s var(--ease) both;
+}
+.ed-rail-l{text-align:left;display:flex;align-items:center;gap:10px}
+.ed-rail-r{text-align:right;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.ed-rail-c{display:grid;place-items:center}
+.ed-rail-c img{width:22px;height:22px}
+.ed-cd{
+  font-variant-numeric:tabular-nums;color:var(--crimson);
+  padding:3px 9px;background:var(--ivory);border:1px solid rgba(58,3,14,.16);border-radius:4px;
+  letter-spacing:.06em;white-space:nowrap;
+}
+.ed-rail-r strong,.ed-rail-r span{white-space:nowrap}
+@media(max-width:640px){
+  .ed-rail{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+    font-size:10px;letter-spacing:.1em;padding-bottom:12px;
+  }
+  .ed-rail-c{display:none}
+  .ed-rail-r{width:100%;justify-content:space-between;gap:8px}
+  .ed-cd{font-size:10.5px;padding:4px 9px}
+}
+
+.mural-type{margin:0;text-align:center;position:relative;z-index:10}
+.mural-line{display:block;overflow:hidden;line-height:1.02}
+.mural-line > span{display:inline-block;animation:riseMask .9s cubic-bezier(.16,1,.3,1) both}
+.mural-line:nth-child(2) > span{animation-delay:.12s}
+.mural-big{
+  font-family:var(--sans);font-weight:900;text-transform:uppercase;
+  font-size:clamp(34px,6.4vw,84px);letter-spacing:-.035em;color:var(--crimson);
+}
+.mural-big em{
+  font-style:normal;
+  background:linear-gradient(120deg,var(--brick) 0%,var(--dragon) 55%,var(--flame) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.mural-ser{
+  position:relative;display:inline-block;
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(34px,6.2vw,80px);letter-spacing:-.015em;color:var(--brick);
+  padding-bottom:6px;
+}
+.mural-underline{
+  position:absolute;left:2%;right:2%;bottom:-2px;height:14px;width:96%;
+  overflow:visible;pointer-events:none;
+}
+.mural-underline path{
+  fill:none;stroke:var(--dragon);stroke-width:5.5;stroke-linecap:round;
+  stroke-dasharray:420;stroke-dashoffset:420;
+  animation:drawStroke 1.1s cubic-bezier(.2,.8,.2,1) .42s forwards;
+}
+@keyframes drawStroke{to{stroke-dashoffset:0}}
+@keyframes riseMask{from{transform:translateY(108%);opacity:0}to{transform:none;opacity:1}}
+
+.hero-hook{
+  margin:14px auto 22px;max-width:48ch;
+  font-size:clamp(15.5px,1.25vw,18.5px);font-weight:500;line-height:1.5;color:var(--muted);
+  animation:popIn .75s var(--ease) .22s both;
+}
+.hero-hook strong{color:var(--crimson);font-weight:700}
+
+.hero-action{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  position:relative;z-index:12;
+  animation:popIn .8s var(--ease) .32s both;
+}
+.hero-cta-pair{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 20px}
+.btn-hero-main{min-height:52px;padding:13px 30px;font-size:15px;font-weight:600;gap:10px}
+.hero-price-editorial{display:inline-flex;align-items:baseline;gap:6px;color:var(--crimson);font-size:13px;font-weight:500}
+.hero-price-editorial strong{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;line-height:1;color:var(--brick)}
+.hero-meta-strip{
+  display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+}
+.hero-meta-strip span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta-strip i{color:var(--dragon);font-style:normal}
+
+.mural{
+  position:relative;width:100%;max-width:1240px;margin:clamp(8px,1.4vw,18px) auto 0;
+  padding-inline:clamp(14px,3vw,32px);
+  min-height:clamp(340px,42svh,440px);
+  display:grid;place-items:end center;
+}
+.mural-ghost{
+  position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:1;
+  font-family:var(--serif);font-style:italic;font-size:clamp(130px,24vw,300px);
+  line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(178,0,30,.14);
+  pointer-events:none;user-select:none;
+  animation:ghostFloat 9s ease-in-out infinite alternate;
+}
+@keyframes ghostFloat{
+  from{transform:translate(-50%,-50%) scale(.98) rotate(-2deg)}
+  to{transform:translate(-50%,-52%) scale(1.03) rotate(2deg)}
+}
+
+.orbit-wrap{
+  position:absolute;z-index:3;
+  transform:translate3d(var(--px,0px),var(--py,0px),0);
+  transition:transform .22s ease-out;
+}
+.orbit-photo{
+  margin:0;position:relative;background:#fff;padding:7px 7px 26px;border-radius:18px;
+  border:1.5px solid rgba(58,3,14,.14);
+  box-shadow:0 24px 48px -20px rgba(58,3,14,.38);
+  transition:transform .38s var(--ease),box-shadow .35s var(--ease);
+  cursor:pointer;overflow:hidden;
+  animation:polaroidIn .85s cubic-bezier(.34,1.56,.64,1) both, orbitBob var(--bob,6s) ease-in-out var(--bob-d,1s) infinite;
+}
+.orbit-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-140%);transition:transform .65s var(--ease);
+}
+.orbit-photo:hover::after{transform:translateX(140%)}
+.orbit-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:12px}
+.orbit-photo figcaption{
+  position:absolute;left:10px;right:10px;bottom:5px;
+  font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--brick);display:flex;justify-content:space-between;align-items:center;
+}
+.orbit-wrap:hover,.orbit-wrap.is-front{z-index:14!important}
+.orbit-wrap:hover .orbit-photo,.orbit-wrap.is-front .orbit-photo{
+  animation-play-state:paused;
+  box-shadow:0 36px 72px -18px rgba(178,0,30,.55);
+  transform:scale(1.14) rotate(0deg)!important;
+}
+@keyframes polaroidIn{
+  from{opacity:0;transform:translateY(40px) scale(.78) rotate(var(--rot,0deg))}
+  to{opacity:1;transform:rotate(var(--rot,0deg))}
+}
+@keyframes orbitBob{
+  0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}
+  50%{transform:translateY(-10px) rotate(calc(var(--rot,0deg) + 2deg))}
+}
+
+.ow-1{left:2%;top:2%;width:clamp(140px,15vw,210px)}
+.ow-1 .orbit-photo{aspect-ratio:4/3;--rot:-8deg;--bob:6.2s;--bob-d:.9s;animation-delay:.18s,.9s}
+.ow-2{left:6%;bottom:14%;width:clamp(120px,12.5vw,176px)}
+.ow-2 .orbit-photo{aspect-ratio:3/4;--rot:6deg;--bob:5.6s;--bob-d:1.2s;animation-delay:.32s,1.2s}
+.ow-3{right:2%;top:0%;width:clamp(136px,14.5vw,204px)}
+.ow-3 .orbit-photo{aspect-ratio:3/4;--rot:8deg;--bob:6.6s;--bob-d:1s;animation-delay:.24s,1s}
+.ow-4{right:5%;bottom:12%;width:clamp(124px,13vw,182px)}
+.ow-4 .orbit-photo{aspect-ratio:3/4;--rot:-7deg;--bob:5.8s;--bob-d:1.3s;animation-delay:.4s,1.3s}
+
+.vid-pill{
+  position:absolute;left:clamp(12px,16vw,216px);bottom:20%;z-index:8;
+  display:flex;align-items:center;gap:11px;padding:7px 16px 7px 7px;border-radius:999px;
+  background:rgba(58,3,14,.94);color:var(--floral);border:2px solid var(--ivory);
+  box-shadow:0 22px 44px -14px rgba(58,3,14,.62);cursor:pointer;font-family:var(--sans);
+  animation:popIn .9s cubic-bezier(.34,1.56,.64,1) .52s both;
+  transition:transform .28s var(--ease),background .25s;
+}
+.vid-pill:hover{transform:translateY(-4px) scale(1.05);background:var(--brick)}
+.vid-thumb{
+  position:relative;width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;
+  border:2px solid var(--dragon);
+}
+.vid-thumb img{width:100%;height:100%;object-fit:cover}
+.vid-thumb::after{
+  content:"▶";position:absolute;inset:0;display:grid;place-items:center;padding-left:2px;
+  background:rgba(58,3,14,.38);color:#fff;font-size:13px;
+}
+.vid-pill b{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.15;color:var(--ivory);text-align:left}
+.vid-pill span.sub{display:block;font-size:10.5px;opacity:.85;text-align:left}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.eq i{display:block;width:2.5px;background:var(--dragon);border-radius:2px;animation:eqBar .9s ease-in-out infinite alternate}
+.eq i:nth-child(1){height:5px;animation-delay:0s}
+.eq i:nth-child(2){height:12px;animation-delay:.2s}
+.eq i:nth-child(3){height:8px;animation-delay:.4s}
+@keyframes eqBar{from{height:4px}to{height:12px}}
+
+.proof-pill{
+  position:absolute;right:clamp(12px,16vw,210px);bottom:22%;z-index:8;
+  display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:18px;
+  background:#fff;border:2px solid var(--crimson);
+  box-shadow:0 20px 40px -16px rgba(58,3,14,.38);
+  animation:popIn .9s cubic-bezier(.34,1.56,.64,1) .64s both;
+}
+.proof-pill .p-ic{width:34px;height:34px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;flex:none}
+.proof-pill .p-ic img{width:20px;height:20px}
+.proof-pill b{display:block;font-size:13px;color:var(--brick);line-height:1.15;transition:opacity .25s}
+.proof-pill span{display:block;font-size:11px;font-weight:600;color:var(--muted);transition:opacity .25s}
+.proof-pill.is-swap b,.proof-pill.is-swap span{opacity:0}
+
+.andrea-stage{
+  position:relative;z-index:5;width:min(420px,82vw);
+  display:grid;place-items:end center;pointer-events:none;
+  margin-bottom:0;
+  transform:translate3d(var(--px,0px),var(--py,0px),0);
+  transition:transform .25s ease-out;
+}
+.andrea-halo{
+  position:absolute;bottom:10%;width:86%;aspect-ratio:1;border-radius:50%;z-index:-2;
+  background:radial-gradient(circle,var(--ivory) 0%,rgba(253,59,147,.34) 52%,transparent 74%);
+  animation:haloPulse 4.6s ease-in-out infinite alternate;
+}
+@keyframes haloPulse{from{transform:scale(.94)}to{transform:scale(1.07)}}
+.andrea-burst{position:absolute;bottom:22%;width:72%;opacity:.42;z-index:-1;animation:spinDrift 24s linear infinite}
+.andrea-ribbon{position:absolute;bottom:18%;left:-22%;width:48%;z-index:-1;transform:rotate(-20deg);opacity:.94;animation:floatY 6s ease-in-out infinite}
+.andrea-ribbon-r{position:absolute;bottom:22%;right:-20%;width:44%;z-index:-1;transform:rotate(22deg) scaleX(-1);opacity:.9;animation:floatY 6.8s ease-in-out infinite reverse}
+.andrea-cutout{
+  width:100%;height:auto;max-height:min(460px,50svh);object-fit:contain;object-position:bottom center;
+  filter:drop-shadow(0 28px 40px rgba(58,3,14,.32));
+  animation:cutoutRise .95s cubic-bezier(.16,1,.3,1) .16s both;
+}
+@keyframes cutoutRise{from{opacity:0;transform:translateY(46px) scale(.94)}to{opacity:1;transform:none}}
+
+.flt{position:absolute;pointer-events:none;z-index:7;filter:drop-shadow(0 14px 24px rgba(58,3,14,.22))}
+.flt-nuevo{width:clamp(94px,9.5vw,130px);top:4%;right:clamp(14px,21vw,268px);transform:rotate(10deg);animation:popIn .8s cubic-bezier(.34,1.56,.64,1) .48s both}
+.flt-star-1{width:56px;top:16%;left:clamp(10px,22vw,270px);animation:spinDrift 14s linear infinite}
+.flt-star-2{width:48px;bottom:34%;right:clamp(14px,22vw,260px);animation:floatY 5.2s ease-in-out infinite reverse}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes spinDrift{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes popIn{from{opacity:0;transform:scale(.75) translateY(16px)}to{opacity:1;transform:none}}
+
+.mobile-reel{display:none}
+@media(max-width:980px){
+  .ow-2,.ow-4,.proof-pill{display:none}
+  .ow-1{left:1%;top:8%;width:128px}
+  .ow-3{right:1%;top:8%;width:120px}
+  .vid-pill{left:16px;bottom:14%}
+}
+@media(max-width:640px){
+  .hero{min-height:auto;padding-top:16px}
+  .mural{min-height:310px;margin-top:16px;padding-inline:8px}
+  .mural-ghost{font-size:150px;top:40%}
+  .ow-1{display:block;left:-6px;top:16%;width:104px;z-index:2}
+  .ow-3{display:block;right:-6px;top:12%;width:102px;z-index:2}
+  .ow-1 .orbit-photo,.ow-3 .orbit-photo{padding:4px 4px 18px;border-radius:14px}
+  .ow-1 figcaption,.ow-3 figcaption{font-size:8px;bottom:3px;left:6px;right:6px}
+  .flt-star-1,.flt-star-2,.andrea-ribbon-r{display:none}
+  .flt-nuevo{top:-4px;right:6px;width:84px}
+  .vid-pill{left:50%;transform:translateX(-50%);bottom:12px;padding:6px 14px 6px 6px}
+  .vid-thumb{width:40px;height:40px}
+  .andrea-stage{width:min(280px,74vw)}
+  .btn-hero-main{width:100%}
+  .mobile-reel{
+    display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:14px 18px 18px;background:var(--floral);border-top:1px solid var(--line);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .mobile-reel::-webkit-scrollbar{display:none}
+  .mr-card{
+    flex:0 0 132px;scroll-snap-align:start;margin:0;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px 5px 22px;
+    position:relative;box-shadow:0 10px 22px -14px rgba(58,3,14,.28);
+  }
+  .mr-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:11px}
+  .mr-card figcaption{position:absolute;left:8px;right:8px;bottom:4px;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--brick)}
+}
+
+/* ── SECCIÓN 02: Pase VIP Troquelado 3D + Temario ── */
+.sec-clase{background:var(--ivory);border-top:1px solid var(--line)}
+.ribbon-deco{position:absolute;pointer-events:none;opacity:.92;z-index:0;filter:drop-shadow(0 18px 28px rgba(178,0,30,.14))}
+.ribbon-l{width:clamp(160px,20vw,280px);left:-40px;top:-30px;transform:rotate(-12deg)}
+.ribbon-r{width:clamp(160px,20vw,280px);right:-40px;bottom:-30px;transform:rotate(14deg)}
+.clase-head{position:relative;z-index:2;max-width:660px;margin-bottom:clamp(28px,4vw,44px)}
+.clase-grid{position:relative;z-index:2;display:grid;gap:24px;align-items:start}
+@media(min-width:920px){.clase-grid{grid-template-columns:1.12fr .88fr}}
+
+.learn-list{display:grid;gap:14px}
+.learn-card{
+  background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 24px;
+  display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:start;
+  box-shadow:var(--shadow);transition:transform .3s var(--ease),border-color .25s;
+}
+.learn-card:hover{transform:translateY(-4px);border-color:var(--dragon)}
+.learn-n{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-family:var(--serif);font-style:italic;font-size:22px;color:#fff;background:var(--brick);
+}
+.learn-card:nth-child(2) .learn-n{background:var(--dragon)}
+.learn-card:nth-child(3) .learn-n{background:var(--flame)}
+.learn-card:nth-child(4) .learn-n{background:var(--crimson)}
+.learn-card h3{margin:0 0 4px;font-size:18px}
+.learn-card p{margin:0;font-size:14.5px;color:var(--muted)}
+
+.ticket-wrap{perspective:1000px;position:relative}
+.ticket{
+  position:relative;border-radius:28px;overflow:hidden;
+  background:linear-gradient(155deg,var(--crimson) 0%,var(--brick) 100%);
+  color:var(--floral);padding:28px;box-shadow:var(--shadow-lg);
+  transform-style:preserve-3d;transition:transform .2s ease-out;
+}
+.ticket::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(280px 280px at var(--tx,50%) var(--ty,20%),rgba(255,250,211,.24),transparent 65%);
+}
+.ticket-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.ticket-tag{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,250,211,.15);color:var(--ivory)}
+.ticket-title{font-family:var(--serif);font-size:clamp(26px,2.8vw,34px);line-height:1.08;margin:0 0 18px}
+.ticket-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0;border-block:1.5px dashed rgba(255,250,211,.28);margin-bottom:20px}
+.ticket-meta div span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ticket-meta div strong{font-size:14.5px;font-weight:700;color:var(--ivory)}
+.ticket-bonos{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:14px}
+.ticket-bonos li{display:flex;gap:10px;align-items:flex-start}
+.ticket-bonos svg{width:18px;height:18px;flex:none;color:var(--ivory);margin-top:3px}
+.ticket-price-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:rgba(255,251,242,.1);border-radius:18px;padding:16px 18px;margin-bottom:18px}
+.ticket-price-row .amount{font-size:clamp(34px,3.6vw,44px);font-weight:900;line-height:1;color:var(--ivory)}
+.ticket-price-row .note{font-size:12.5px;opacity:.85;text-align:right}
+.ticket .btn{width:100%}
+.ticket .btn-pri{background:var(--ivory);border-color:var(--ivory);color:var(--crimson);box-shadow:0 12px 26px -12px rgba(0,0,0,.45)}
+.ticket .btn-pri::before{background:var(--dragon)}
+.ticket .btn-pri:hover{border-color:var(--dragon);color:#fff}
+
+.seal{position:absolute;right:-16px;top:-26px;width:108px;height:108px;z-index:5;pointer-events:none}
+.seal svg.ring{width:100%;height:100%;animation:spinSlow 18s linear infinite}
+.seal text{fill:var(--crimson);font-size:14px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.seal .seal-bg{position:absolute;inset:0;background:var(--peri);border-radius:50%;box-shadow:0 12px 24px -10px rgba(58,3,14,.35)}
+.seal .seal-iso{position:absolute;inset:30%;width:40%;height:40%}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+
+/* ── SECCIÓN 03: Quién es Andrea — Editorial Grande y Estilizada ── */
+.sec-andrea{background:linear-gradient(180deg,var(--floral) 0%,var(--peri-soft) 100%);position:relative;overflow:clip}
+.andrea-grid{display:grid;gap:clamp(32px,5vw,64px);align-items:center}
+@media(min-width:900px){.andrea-grid{grid-template-columns:1.05fr .95fr}}
+.editorial-portrait{position:relative;width:100%;max-width:540px;margin-inline:auto;padding-bottom:36px}
+.ep-ribbon{position:absolute;left:-28px;top:-20px;width:clamp(120px,18vw,190px);z-index:0;opacity:.85;transform:rotate(-18deg);pointer-events:none}
+.ep-frame{position:relative;z-index:2;border-radius:180px 180px 28px 28px;overflow:hidden;border:3px solid #fff;box-shadow:0 36px 80px -26px rgba(58,3,14,.38),0 0 0 1px rgba(58,3,14,.08);background:var(--crimson)}
+.ep-frame img.ep-main{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 16%;transition:transform .8s var(--ease)}
+.editorial-portrait:hover .ep-frame img.ep-main{transform:scale(1.04)}
+.ep-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(58,3,14,.62) 100%)}
+.ep-tag{position:absolute;left:20px;right:20px;bottom:18px;z-index:3;display:flex;justify-content:space-between;align-items:center;color:var(--floral);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.ep-tag span:first-child{padding:5px 12px;border-radius:999px;background:rgba(58,3,14,.62);backdrop-filter:blur(8px)}
+.ep-inset{position:absolute;left:-18px;bottom:0;z-index:4;width:clamp(142px,34%,196px);border-radius:20px;overflow:hidden;border:3px solid #fff;box-shadow:0 24px 48px -16px rgba(58,3,14,.48);transform:rotate(-4deg) translateY(var(--sy,0px));transition:transform .35s var(--ease)}
+.ep-inset img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 20%}
+.editorial-portrait:hover .ep-inset{transform:rotate(-1deg) scale(1.05)}
+.stat-badge{position:absolute;right:-14px;top:clamp(28px,10%,64px);z-index:5;background:rgba(255,251,242,.96);backdrop-filter:blur(12px);border:1.5px solid rgba(178,0,30,.22);border-radius:20px;padding:14px 18px;box-shadow:0 22px 44px -16px rgba(58,3,14,.32);transform:rotate(3deg) translateY(var(--sy,0px))}
+.stat-badge b{display:block;font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1;color:var(--brick);font-variant-numeric:tabular-nums}
+.stat-badge span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.andrea-copy p{max-width:54ch;margin:0 0 14px;color:var(--muted)}
+.andrea-copy p strong{color:var(--ink)}
+.pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.pill-row span{padding:8px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);transition:transform .25s var(--ease),border-color .25s}
+.pill-row span:hover{transform:translateY(-2px);border-color:var(--dragon)}
+@media(max-width:640px){
+  .editorial-portrait{max-width:100%;padding-bottom:28px}
+  .ep-frame{border-radius:130px 130px 24px 24px}
+  .ep-inset{left:10px;bottom:-4px;width:136px}
+  .stat-badge{right:6px;top:16px;padding:10px 14px}
+  .stat-badge b{font-size:24px}
+}
+
+/* ── SECCIÓN 04: Caso Real (Yoli y Carolina) ── */
+.wave{display:block;width:100%;height:clamp(34px,5vw,66px);margin:-1px 0}
+.sec-testimonio{background:var(--crimson);color:var(--floral)}
+.sec-testimonio .eyebrow{color:var(--ivory)}
+.testi-grid{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
+@media(min-width:860px){.testi-grid{grid-template-columns:1.1fr .9fr}}
+.testi-quote{font-family:var(--serif);font-size:clamp(26px,3.2vw,40px);line-height:1.16;margin:0 0 18px;color:var(--floral)}
+.testi-quote em{color:var(--ivory)}
+.testi-card{background:rgba(255,251,242,.08);border:1.5px solid rgba(255,250,211,.22);border-radius:26px;padding:24px;position:relative}
+.testi-player{aspect-ratio:16/10;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,rgba(253,59,147,.32),rgba(255,97,49,.28));border:1.5px solid rgba(255,250,211,.24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:22px;margin-bottom:16px}
+.testi-play-ic{width:64px;height:64px;border-radius:50%;background:var(--ivory);color:var(--brick);display:grid;place-items:center;padding-left:4px}
+.testi-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.testi-meta b{display:block;font-size:16px;color:var(--ivory)}
+.testi-meta span{font-size:13px;opacity:.8}
+.testi-badge{padding:7px 14px;border-radius:999px;background:var(--dragon);color:#fff;font-size:12.5px;font-weight:800}
+
+/* ── SECCIÓN 05: Bono especial de enero ── */
+.sec-enero{background:var(--floral);padding-bottom:clamp(24px,4vw,44px)}
+.enero-box{position:relative;overflow:hidden;border-radius:32px;padding:clamp(28px,4.5vw,52px);background:linear-gradient(125deg,var(--dragon) 0%,var(--flame) 62%,var(--brick) 100%);color:#fff;box-shadow:var(--shadow-lg);display:grid;gap:24px;align-items:center}
+@media(min-width:860px){.enero-box{grid-template-columns:1.25fr .75fr}}
+.enero-box h2{color:#fff;margin-bottom:10px}
+.enero-box p{margin:0;max-width:52ch;opacity:.95;font-size:16px}
+.enero-pass{background:rgba(255,251,242,.16);backdrop-filter:blur(10px);border:1.5px solid rgba(255,251,242,.35);border-radius:22px;padding:22px;text-align:center}
+.enero-pass span{display:block;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:var(--ivory)}
+.enero-pass strong{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(28px,3vw,36px);line-height:1.1;margin:8px 0}
+.enero-pass small{display:block;font-size:12.5px;opacity:.9}
+
+/* ── SECCIÓN 06: Carpeta de inscripción ── */
+.sec-registro{background:var(--floral)}
+.expediente{position:relative;max-width:880px;margin-inline:auto;padding-top:26px}
+.carnet{display:none;position:absolute;right:-36px;top:-42px;z-index:4;width:190px;transform:rotate(5deg);transform-origin:top center;animation:sway 6s ease-in-out infinite}
+@media(min-width:1020px){.carnet{display:block}}
+@keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(7deg)}}
+.carnet-strap{width:34px;height:40px;margin:0 auto;background:repeating-linear-gradient(45deg,var(--dragon),var(--dragon) 6px,var(--flame) 6px,var(--flame) 12px);border-radius:4px 4px 0 0}
+.carnet-card{background:#fff;border:2px solid var(--crimson);border-radius:18px;padding:16px;text-align:center;box-shadow:0 20px 36px -18px rgba(58,3,14,.4)}
+.carnet-card img{width:40px;margin:0 auto 8px}
+.carnet-card b{display:block;font-size:13px;color:var(--brick)}
+.carnet-card span{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
+.carnet-chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--ivory);font-size:10.5px;font-weight:800;color:var(--brick)}
+
+.folder-tab{display:inline-flex;align-items:center;gap:8px;background:var(--ivory);border:2px solid var(--crimson);border-bottom:0;border-radius:18px 18px 0 0;padding:10px 22px;margin-left:24px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brick);position:relative;top:2px;z-index:2}
+.folder-sheet{background:#fff;border:2px solid var(--crimson);border-radius:26px;padding:clamp(24px,4vw,42px);box-shadow:var(--shadow-lg);position:relative;z-index:1}
+.folder-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-bottom:22px;border-bottom:1.5px dashed var(--line);margin-bottom:24px}
+.folder-head h2{font-size:clamp(24px,3vw,34px);margin:0}
+.folder-price{padding:10px 18px;border-radius:16px;background:var(--ivory);border:1.5px solid rgba(178,0,30,.2);text-align:right}
+.folder-price b{display:block;font-size:22px;line-height:1;color:var(--brick)}
+.folder-price span{font-size:11.5px;font-weight:700;color:var(--muted)}
+
+.form-grid{display:grid;gap:16px}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1 / -1}
+.field label,.field .lbl{font-size:13px;font-weight:700;color:var(--ink)}
+.field input,.field select{min-height:48px;padding:11px 14px;border-radius:14px;border:1.5px solid rgba(58,3,14,.2);background:var(--floral);font-family:var(--sans);font-size:15px;color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--dragon);background:#fff;box-shadow:0 0 0 4px rgba(253,59,147,.14)}
+.wa-row{display:grid;grid-template-columns:110px 1fr;gap:8px}
+.choice-pills{display:flex;flex-wrap:wrap;gap:9px}
+.choice-pills label{position:relative;cursor:pointer;font-weight:600}
+.choice-pills input{position:absolute;opacity:0;pointer-events:none}
+.choice-pills span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(58,3,14,.2);background:var(--floral);font-size:13.5px;transition:all .2s var(--ease)}
+.choice-pills input:checked + span{background:var(--brick);border-color:var(--brick);color:var(--floral);box-shadow:0 8px 18px -8px rgba(178,0,30,.5)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:6px;font-size:13px;color:var(--muted);cursor:pointer}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--dragon);flex:none}
+.exits{display:grid;gap:12px;margin-top:24px;padding-top:22px;border-top:1.5px dashed var(--line)}
+@media(min-width:640px){.exits{grid-template-columns:1.15fr .85fr}}
+.exit-note{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+.mc-status{margin-top:16px;padding:14px 18px;border-radius:14px;font-size:14px;font-weight:600}
+.mc-status.is-ok{background:#E8F8EE;color:#0E5A2E;border:1.5px solid #96DFB2}
+.mc-status.is-error{background:#FFE7EC;color:var(--brick);border:1.5px solid #F7A5B5}
+.mc-status.is-loading{background:var(--ivory);color:var(--ink);border:1.5px solid rgba(178,0,30,.2)}
+
+/* ── Footer ── */
+.foot{background:var(--crimson);color:rgba(255,251,242,.82);padding:44px 0 92px}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.foot-logo{height:26px;width:auto}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;font-weight:600}
+.foot-links a{text-decoration:none;opacity:.85;transition:opacity .2s}
+.foot-links a:hover{opacity:1;color:var(--ivory)}
+.foot-legal{width:100%;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,251,242,.14);font-size:12px;opacity:.7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.sticky-cta{position:fixed;right:clamp(14px,3vw,24px);bottom:clamp(14px,3vw,24px);z-index:80;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.sticky-cta.is-shown{opacity:1;transform:none;pointer-events:auto}
+.prop-bar{position:fixed;left:clamp(12px,2.5vw,22px);bottom:clamp(14px,3vw,24px);z-index:85;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(58,3,14,.92);color:var(--floral);backdrop-filter:blur(10px);font-size:11.5px;font-weight:700;box-shadow:0 12px 28px -8px rgba(0,0,0,.45)}
+.prop-bar a{text-decoration:none;padding:5px 10px;border-radius:999px;color:rgba(255,251,242,.78);transition:background .2s,color .2s}
+.prop-bar a.active{background:var(--dragon);color:#fff}
+.prop-bar a:hover:not(.active){background:rgba(255,255,255,.12);color:#fff}
+
+@media(max-width:859px){
+  html{scroll-padding-top:114px}
+  body{padding-top:34px}
+  .nav{top:34px}
+  .prop-bar{
+    left:0;right:0;top:0;bottom:auto;height:34px;border-radius:0;
+    justify-content:center;padding:0 12px;gap:6px;font-size:11px;
+    background:rgba(58,3,14,.96);box-shadow:none;opacity:1;
+    border-bottom:1px solid rgba(255,250,211,.14);
+  }
+}
+@media(max-width:640px){
+  .sticky-cta{left:14px;right:14px;bottom:14px;width:calc(100% - 28px);min-height:52px;box-shadow:0 18px 38px -10px rgba(58,3,14,.55)}
+  .andrea-ribbon{left:-26%;width:36%;opacity:.75}
+  .andrea-ribbon-r{right:-24%;width:34%;opacity:.72}
+  .seal{width:82px;height:82px;right:-4px;top:-22px}
+  .ribbon-l,.ribbon-r{width:130px;opacity:.45}
+  .learn-card{padding:18px;grid-template-columns:40px 1fr;gap:12px}
+  .learn-n{width:40px;height:40px;font-size:19px}
+  .ticket{padding:22px}
+  .enero-box{padding:26px 20px;border-radius:24px}
+  .folder-tab{margin-left:14px;padding:8px 16px;font-size:11px}
+  .folder-sheet{padding:22px 18px;border-radius:22px}
+}
+
+[data-reveal]{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+[data-reveal].is-visible{opacity:1;transform:none}
+.learn-list .learn-card{opacity:0;transform:translateX(-18px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1),border-color .25s,box-shadow .3s}
+.learn-list.is-visible .learn-card{opacity:1;transform:none}
+.learn-list.is-visible .learn-card:nth-child(2){transition-delay:.08s}
+.learn-list.is-visible .learn-card:nth-child(3){transition-delay:.16s}
+.learn-list.is-visible .learn-card:nth-child(4){transition-delay:.24s}
+.learn-list.is-visible .learn-card:hover{transform:translateY(-4px);transition-delay:0s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Navegación principal">
+  <div class="nav-in">
+    <a href="#inicio" aria-label="Andrea Digitalmente">
+      <img class="nav-logo" src="../assets/logos/logo-horizontal.svg" alt="Andrea Digitalmente" width="210" height="28">
+    </a>
+    <div class="nav-links">
+      <a href="#masterclass">La masterclass</a>
+      <a href="#andrea">Quién es Andrea</a>
+      <a href="#alumnas">Alumnas</a>
+      <a href="#registro">Inscribirme</a>
+    </div>
+    <a class="nav-cta" href="#registro">Quiero mi lugar</a>
+  </div>
+  <div class="progress" data-progress></div>
+</nav>
+
+<main id="contenido">
+  <header id="inicio" class="hero" data-hero>
+    <div class="hero-head-block">
+      <div class="ed-rail">
+        <div class="ed-rail-l"><span>Lunes 28 de diciembre · En vivo</span></div>
+        <div class="ed-rail-c" aria-hidden="true"><img src="../assets/logos/isotipo-a.svg" alt=""></div>
+        <div class="ed-rail-r">
+          <span class="ed-cd" data-countdown aria-label="Cuenta regresiva"><b data-cd="d">00</b>d : <b data-cd="h">00</b>h : <b data-cd="m">00</b>m : <b data-cd="s">00</b>s</span>
+          <span>$37 USD</span>
+        </div>
+      </div>
+
+      <h1 class="mural-type">
+        <span class="mural-line"><span class="mural-big">COMIENZA EL <em>2027</em></span></span>
+        <span class="mural-line">
+          <span class="mural-ser">monetizando tus redes.
+            <svg class="mural-underline" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 13 C 110 3, 270 16, 416 6"/>
+            </svg>
+          </span>
+        </span>
+      </h1>
+
+      <p class="hero-hook">
+        Deja de regalarle horas al scroll. En una clase en vivo conmigo aprendes <strong>Canva UGC y TikTok Shop</strong> paso a paso — desde cero y sin teoría vacía.
+      </p>
+
+      <div class="hero-action">
+        <div class="hero-cta-pair">
+          <a class="btn btn-pri btn-hero-main" id="hero-mag-cta" href="#registro">
+            <span>Quiero mi lugar en la masterclass</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <span class="hero-price-editorial"><strong>$37</strong> USD · pago único</span>
+        </div>
+        <div class="hero-meta-strip">
+          <span><i>✦</i> Queda grabada</span>
+          <span><i>✦</i> Bonos incluidos</span>
+          <span><i>✦</i> Descuento especial en enero</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mural" id="mural-stage">
+      <span class="mural-ghost" aria-hidden="true">2027</span>
+
+      <div class="orbit-wrap ow-1" data-depth="18">
+        <figure class="orbit-photo">
+          <img src="../assets/fotos/studio-dji.webp" alt="Andrea grabando con DJI en su estudio" width="1080" height="810" fetchpriority="high">
+          <figcaption><span>En vivo · 28 Dic</span><span>✦</span></figcaption>
+        </figure>
+      </div>
+      <div class="orbit-wrap ow-2" data-depth="28">
+        <figure class="orbit-photo">
+          <img src="../assets/fotos/ugc-rhode.webp" alt="Andrea creando contenido Canva UGC" width="810" height="1080">
+          <figcaption><span>Canva UGC</span><span>✦</span></figcaption>
+        </figure>
+      </div>
+      <div class="orbit-wrap ow-3" data-depth="20">
+        <figure class="orbit-photo">
+          <img src="../assets/fotos/monetiza-navidad.webp" alt="Andrea con sudadera Monetiza tus redes" width="810" height="1080" fetchpriority="high">
+          <figcaption><span>Monetiza 2027</span><span>✦</span></figcaption>
+        </figure>
+      </div>
+      <div class="orbit-wrap ow-4" data-depth="30">
+        <figure class="orbit-photo">
+          <img src="../assets/fotos/ugc-skincare.webp" alt="Contenido UGC real de Andrea" width="810" height="1080">
+          <figcaption><span>TikTok Shop</span><span>✦</span></figcaption>
+        </figure>
+      </div>
+
+      <img class="flt flt-nuevo" src="../assets/stickers/nuevo-rosa.webp" alt="" aria-hidden="true">
+      <img class="flt flt-star-1" src="../assets/formas/amarillo-1.webp" alt="" aria-hidden="true">
+      <img class="flt flt-star-2" src="../assets/formas/azul-2.webp" alt="" aria-hidden="true">
+
+      <button class="vid-pill" type="button" data-video-modal-open data-poster="../assets/fotos/studio-micro.webp" aria-label="Ver video de presentación de Andrea">
+        <span class="vid-thumb"><img src="../assets/fotos/studio-micro.webp" alt=""></span>
+        <span>
+          <b>Ver video de Andrea <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></b>
+          <span class="sub">Menos de 5 min · Dale play</span>
+        </span>
+      </button>
+
+      <div class="proof-pill" id="proof-pill" aria-live="polite">
+        <span class="p-ic" aria-hidden="true"><img src="../assets/formas/rosa-1.webp" alt=""></span>
+        <div>
+          <b id="pp-title">+$130.000 USD</b>
+          <span id="pp-sub">Facturados con redes</span>
+        </div>
+      </div>
+
+      <div class="andrea-stage" data-depth="10">
+        <div class="andrea-halo" aria-hidden="true"></div>
+        <img class="andrea-burst" src="../assets/formas/amarillo-2.webp" alt="" aria-hidden="true">
+        <img class="andrea-ribbon" src="../assets/lineas/cinta-1.webp" alt="" aria-hidden="true">
+        <img class="andrea-ribbon-r" src="../assets/lineas/cinta-2.webp" alt="" aria-hidden="true">
+        <img class="andrea-cutout" src="../assets/fotos/cutout-rosa.webp" alt="Andrea Gutiérrez — Andrea Digitalmente" width="1200" height="1200" fetchpriority="high">
+      </div>
+    </div>
+
+    <div class="mobile-reel" aria-label="Galería de Andrea en acción">
+      <figure class="mr-card"><img src="../assets/fotos/studio-dji.webp" alt="Andrea grabando con cámara DJI"><figcaption>En vivo · 28 Dic</figcaption></figure>
+      <figure class="mr-card"><img src="../assets/fotos/monetiza-navidad.webp" alt="Andrea con sudadera Monetiza tus redes"><figcaption>Monetiza 2027</figcaption></figure>
+      <figure class="mr-card"><img src="../assets/fotos/ugc-rhode.webp" alt="Contenido Canva UGC"><figcaption>Canva UGC</figcaption></figure>
+      <figure class="mr-card"><img src="../assets/fotos/ugc-skincare.webp" alt="Contenido TikTok Shop"><figcaption>TikTok Shop</figcaption></figure>
+    </div>
+  </header>
+
+  <section id="masterclass" class="sec sec-clase">
+    <img class="ribbon-deco ribbon-l" src="../assets/lineas/cinta-1.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="ribbon-deco ribbon-r" src="../assets/lineas/cinta-2.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap">
+      <div class="clase-head" data-reveal>
+        <p class="eyebrow"><img class="spark" src="../assets/formas/rojo-1.webp" alt="" aria-hidden="true"><span>Qué vas a aprender</span></p>
+        <h2>Dos habilidades prácticas para empezar <span class="it-brick">desde cero</span>.</h2>
+      </div>
+      <div class="clase-grid">
+        <div class="learn-list" data-reveal>
+          <article class="learn-card"><span class="learn-n" aria-hidden="true">01</span><div><h3>Canva UGC paso a paso</h3><p>Cómo crear contenido útil para marcas desde tu teléfono o portátil sin necesidad de miles de seguidores.</p></div></article>
+          <article class="learn-card"><span class="learn-n" aria-hidden="true">02</span><div><h3>TikTok Shop desde cero</h3><p>Qué funciona hoy para recomendar productos con naturalidad y generar comisiones reales en redes.</p></div></article>
+          <article class="learn-card"><span class="learn-n" aria-hidden="true">03</span><div><h3>Tu mapa práctico para arrancar en 2027</h3><p>Qué hacer primero, qué evitar y cómo pasar de consumir horas en redes a construir ingresos reales.</p></div></article>
+          <article class="learn-card"><span class="learn-n" aria-hidden="true">04</span><div><h3>Grabación + bonos incluidos</h3><p>Si no puedes estar en vivo o quieres repetirla, te quedas con el acceso a la grabación y los recursos de apoyo.</p></div></article>
+        </div>
+
+        <div class="ticket-wrap" data-reveal>
+          <div class="seal" aria-hidden="true">
+            <div class="seal-bg"></div>
+            <svg class="ring" viewBox="0 0 200 200">
+              <defs><path id="aro-a" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+              <text><textPath href="#aro-a" startOffset="0%">LUNES 28 DIC · EN VIVO · CANVA UGC · TIKTOK SHOP ·</textPath></text>
+            </svg>
+            <img class="seal-iso" src="../assets/logos/isotipo-a.svg" alt="">
+          </div>
+          <aside class="ticket" id="ticket-3d" aria-label="Resumen de la masterclass">
+            <div class="ticket-top" style="padding-right:86px"><span class="ticket-tag">Pase oficial · Online</span></div>
+            <h3 class="ticket-title">Comienza el 2027 monetizando</h3>
+            <div class="ticket-meta">
+              <div><span>Fecha</span><strong>Lunes 28 de diciembre</strong></div>
+              <div><span>Hora</span><strong>Por confirmar · Online</strong></div>
+              <div><span>Formato</span><strong>En vivo + Grabación</strong></div>
+              <div><span>Enfoque</span><strong>Canva UGC &amp; TikTok Shop</strong></div>
+            </div>
+            <ul class="ticket-bonos">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Acceso en vivo con preguntas directas a Andrea</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grabación completa + bonos prácticos de la clase</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Descuento especial para el lanzamiento de mi academia en enero</span></li>
+            </ul>
+            <div class="ticket-price-row">
+              <span class="amount">$37 <small style="font-size:16px">USD</small></span>
+              <span class="note">Pago único<br>Sin suscripciones</span>
+            </div>
+            <a class="btn btn-pri" href="#registro">
+              <span>Quiero mi lugar en la masterclass</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="andrea" class="sec sec-andrea">
+    <div class="wrap andrea-grid">
+      <div class="editorial-portrait" data-reveal>
+        <img class="ep-ribbon" src="../assets/lineas/cinta-3.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="ep-frame">
+          <img class="ep-main" src="../assets/fotos/monetiza-navidad.webp" alt="Andrea Gutiérrez con sudadera Monetiza tus redes" width="810" height="1080" loading="lazy">
+          <div class="ep-tag"><span>@andreadigitalmente</span><span>España</span></div>
+        </div>
+        <div class="ep-inset" data-scroll-y="-18">
+          <img src="../assets/fotos/studio-dji.webp" alt="Andrea grabando contenido real en su estudio" width="1080" height="810" loading="lazy">
+        </div>
+        <div class="stat-badge" data-scroll-y="16">
+          <b data-countup="130000" data-prefix="+$">+$130.000</b>
+          <span>USD facturados con redes</span>
+        </div>
+      </div>
+
+      <div class="andrea-copy" data-reveal>
+        <p class="eyebrow"><img class="spark" src="../assets/formas/rosa-1.webp" alt="" aria-hidden="true"><span>Quién te enseña</span></p>
+        <h2>Hola, soy Andrea Gutiérrez. <span class="it">Práctica real</span>, cero humo.</h2>
+        <p>Enseño a personas que pasan horas en redes sociales a dar el paso y empezar a monetizarlas con habilidades concretas como <strong>Canva UGC y TikTok Shop</strong>.</p>
+        <p>No vendo fórmulas mágicas ni falsas expectativas. Te enseño lo que aplico cada día y acompaño de cerca a mis alumnas para que ejecuten desde el primer paso.</p>
+        <div class="pill-row">
+          <span>Enseñanza 100 % práctica</span>
+          <span>Acompañamiento cercano</span>
+          <span>Sin falsas expectativas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" style="background:var(--peri-soft)">
+    <path fill="#3A030E" d="M0 72V34c140-26 260 18 390 22s230-34 380-36 270 30 430 14v38z"/>
+  </svg>
+
+  <section id="alumnas" class="sec sec-testimonio">
+    <div class="wrap testi-grid">
+      <div data-reveal>
+        <p class="eyebrow"><img class="spark" src="../assets/formas/amarillo-1.webp" alt="" aria-hidden="true"><span>Resultados reales de alumnas</span></p>
+        <p class="testi-quote">Yoli y Carolina empezaron desde España y hoy superan los <em data-countup="1500" data-prefix="$" data-suffix=" USD al mes">$1.500 USD al mes</em> con Canva UGC.</p>
+        <p style="opacity:.88;max-width:48ch;margin:0">Sin fórmulas secretas: aprendieron la habilidad, aplicaron lo visto paso a paso y construyeron un ingreso real desde sus redes.</p>
+      </div>
+      <div class="testi-card" data-reveal>
+        <div class="testi-player">
+          <span class="testi-play-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <strong style="font-size:15px">Video testimonio · Yoli y Carolina</strong>
+          <span style="font-size:12.5px;opacity:.82">Espacio listo para cargar el video grabado en <code>TESTIMONIOS/</code></span>
+        </div>
+        <div class="testi-meta">
+          <div><b>Yoli y Carolina</b><span>Alumnas en España · Canva UGC</span></div>
+          <span class="testi-badge">+$1.500 USD / mes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" style="background:var(--floral)">
+    <path fill="#3A030E" d="M0 0v34c160 28 290-18 420-20s250 38 400 34 240-26 380-16V0z"/>
+  </svg>
+
+  <section class="sec sec-enero">
+    <div class="wrap">
+      <div class="enero-box" data-reveal>
+        <div>
+          <p class="eyebrow" style="color:var(--ivory)"><img class="spark" src="../assets/formas/amarillo-1.webp" alt="" aria-hidden="true"><span>Beneficio exclusivo de asistentes</span></p>
+          <h2>Si entras a la masterclass, entras con ventaja en enero.</h2>
+          <p>Todas las personas que se inscriban a la clase del 28 de diciembre recibirán un <strong>descuento especial para el lanzamiento de mi academia en enero</strong>.</p>
+        </div>
+        <div class="enero-pass">
+          <span>Solo para inscritas</span>
+          <strong>Descuento especial</strong>
+          <small>Lanzamiento de mi academia · Enero 2027</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="registro" class="sec sec-registro">
+    <div class="wrap">
+      <div class="expediente" data-reveal>
+        <div class="carnet" aria-hidden="true">
+          <div class="carnet-strap"></div>
+          <div class="carnet-card">
+            <img src="../assets/logos/isotipo-a.svg" alt="" width="40" height="40">
+            <b>Andrea Digitalmente</b>
+            <span>Asistente · 28 Dic</span>
+            <span class="carnet-chip">Pase 2027</span>
+          </div>
+        </div>
+        <div class="folder-tab">Lista calificada · Masterclass 28 dic</div>
+        <div class="folder-sheet">
+          <div class="folder-head">
+            <div>
+              <h2>Reserva tu lugar ahora</h2>
+              <p style="margin:4px 0 0;font-size:14px;color:var(--muted)">Completa tus datos y elige si pagas hoy o recibes el link de pago.</p>
+            </div>
+            <div class="folder-price"><b>$37 USD</b><span>Pago único · Todo incluido</span></div>
+          </div>
+
+          <form data-mc-form novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="a-nombre">Nombre</label><input id="a-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="given-name" required></div>
+              <div class="field"><label for="a-correo">Correo electrónico</label><input id="a-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required></div>
+              <div class="field">
+                <label for="a-wa">WhatsApp (con prefijo)</label>
+                <div class="wa-row">
+                  <select name="whatsapp_prefijo" aria-label="Prefijo de país" required>
+                    <option value="+34">+34 ES</option><option value="+1">+1 US/DO</option><option value="+52">+52 MX</option>
+                    <option value="+57">+57 CO</option><option value="+58">+58 VE</option><option value="+54">+54 AR</option>
+                    <option value="+56">+56 CL</option><option value="+51">+51 PE</option><option value="+507">+507 PA</option>
+                  </select>
+                  <input id="a-wa" name="whatsapp" type="tel" placeholder="600 000 000" autocomplete="tel-national" required>
+                </div>
+              </div>
+              <div class="field"><label for="a-ig">Usuario de Instagram</label><input id="a-ig" name="instagram" type="text" placeholder="@tuusuario" required></div>
+              <div class="field"><label for="a-pais">País</label><input id="a-pais" name="pais" type="text" placeholder="España, México, Colombia…" autocomplete="country-name" required></div>
+              <div class="field"><label for="a-tz">Zona horaria</label><input id="a-tz" name="zona_horaria" type="text" placeholder="Europe/Madrid" required></div>
+              <div class="field full">
+                <span class="lbl">¿Ya ganas dinero con tus redes?</span>
+                <div class="choice-pills">
+                  <label><input type="radio" name="ya_gana_dinero" value="No" required><span>Todavía no</span></label>
+                  <label><input type="radio" name="ya_gana_dinero" value="Menos de 500 USD al mes"><span>Menos de $500 USD/mes</span></label>
+                  <label><input type="radio" name="ya_gana_dinero" value="Más de 500 USD al mes"><span>Más de $500 USD/mes</span></label>
+                </div>
+              </div>
+              <div class="field full">
+                <span class="lbl">¿Qué te interesa más aprender?</span>
+                <div class="choice-pills">
+                  <label><input type="radio" name="interes" value="Canva UGC" required><span>Canva UGC</span></label>
+                  <label><input type="radio" name="interes" value="TikTok Shop"><span>TikTok Shop</span></label>
+                  <label><input type="radio" name="interes" value="Ambas"><span>Ambas</span></label>
+                </div>
+              </div>
+              <div class="field full">
+                <label class="consent"><input type="checkbox" name="consentimiento" required><span>Acepto recibir el acceso a la masterclass, el link de pago y recordatorios por correo electrónico y WhatsApp de Andrea Digitalmente.</span></label>
+              </div>
+            </div>
+            <div class="exits">
+              <button class="btn btn-pri" type="submit" data-submit-mode="pagar_ahora"><span>Quiero mi lugar · Pagar ahora ($37)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+              <button class="btn btn-ghost" type="submit" data-submit-mode="recibir_link"><span>Guardar datos y recibir link</span></button>
+            </div>
+            <p class="exit-note">Si eliges guardar tus datos, recibirás el link de pago por correo y WhatsApp al instante.</p>
+            <div class="mc-status" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <img class="foot-logo" src="../assets/logos/logo-blanco-horizontal.webp" alt="Andrea Digitalmente" width="196" height="26" loading="lazy">
+      <div class="foot-links">
+        <a href="https://www.instagram.com/andreadigitalmente/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@andreadigitalmente" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61589657245956" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Andrea Digitalmente · Todos los derechos reservados.</span>
+      <span>Aviso legal y política de privacidad · Datos fiscales pendientes de confirmación.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-pri sticky-cta" href="#registro" data-sticky-cta>
+  <span>Quiero mi lugar en la masterclass</span>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+</a>
+
+<nav class="prop-bar" aria-label="Cambiar propuesta">
+  <a href="../propuestas.html">Propuestas</a>
+  <a class="active" href="../propuesta-a/">A</a>
+  <a href="../propuesta-b/">B</a>
+  <a href="../propuesta-c/">C</a>
+</nav>
+
+<script src="../assets/mc-core.js"></script>
+<script>
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const hero = document.querySelector(".hero");
+  const layers = document.querySelectorAll("[data-depth]");
+  if (hero && matchMedia("(hover: hover)").matches) {
+    hero.addEventListener("pointermove", function (e) {
+      const r = hero.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
+      hero.style.setProperty("--mx", (nx * 100).toFixed(1) + "%");
+      hero.style.setProperty("--my", (ny * 100).toFixed(1) + "%");
+      layers.forEach(function (el) {
+        const d = Number(el.getAttribute("data-depth") || 14);
+        el.style.setProperty("--px", ((nx - 0.5) * d * -1).toFixed(1) + "px");
+        el.style.setProperty("--py", ((ny - 0.5) * d * -1).toFixed(1) + "px");
+      });
+    });
+  }
+
+  const SPARK_COLORS = ["#FD3B93", "#FF6131", "#B7CAFD", "#B2001E", "#FFFAD3"];
+  function spawnSparkles(x, y, count) {
+    if (!hero) return;
+    const r = hero.getBoundingClientRect();
+    for (let i = 0; i < count; i++) {
+      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      s.setAttribute("viewBox", "0 0 24 24");
+      s.setAttribute("class", "sparkle-burst");
+      s.style.left = (x - r.left) + "px";
+      s.style.top = (y - r.top) + "px";
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+      const dist = 26 + Math.random() * 44;
+      s.style.setProperty("--dx", (Math.cos(ang) * dist).toFixed(1) + "px");
+      s.style.setProperty("--dy", (Math.sin(ang) * dist).toFixed(1) + "px");
+      s.innerHTML = '<path fill="' + SPARK_COLORS[i % SPARK_COLORS.length] + '" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/>';
+      hero.appendChild(s);
+      setTimeout(function () { s.remove(); }, 780);
+    }
+  }
+
+  document.querySelectorAll(".orbit-wrap").forEach(function (wrap) {
+    wrap.addEventListener("click", function (e) {
+      const was = wrap.classList.contains("is-front");
+      document.querySelectorAll(".orbit-wrap").forEach(function (c) { c.classList.remove("is-front"); });
+      if (!was) { wrap.classList.add("is-front"); spawnSparkles(e.clientX, e.clientY, 7); }
+    });
+  });
+
+  const PROOFS = [
+    { t: "+$130.000 USD", s: "Facturados con redes" },
+    { t: "+$1.500 USD/mes", s: "Yoli y Carolina · España" },
+    { t: "Lunes 28 Dic", s: "En vivo + grabación" },
+    { t: "Canva UGC + TikTok", s: "Enfoque 100 % práctico" }
+  ];
+  const pp = document.getElementById("proof-pill");
+  const ppT = document.getElementById("pp-title");
+  const ppS = document.getElementById("pp-sub");
+  if (pp && ppT && ppS) {
+    let pi = 0;
+    setInterval(function () {
+      pi = (pi + 1) % PROOFS.length;
+      pp.classList.add("is-swap");
+      setTimeout(function () {
+        ppT.textContent = PROOFS[pi].t;
+        ppS.textContent = PROOFS[pi].s;
+        pp.classList.remove("is-swap");
+      }, 240);
+    }, 3200);
+  }
+
+  const mag = document.getElementById("hero-mag-cta");
+  if (mag && matchMedia("(hover: hover)").matches) {
+    mag.addEventListener("pointermove", function (e) {
+      const r = mag.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+      mag.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+    });
+    mag.addEventListener("pointerleave", function () { mag.style.transform = ""; });
+    mag.addEventListener("click", function (e) { spawnSparkles(e.clientX, e.clientY, 9); });
+  }
+
+  const counters = document.querySelectorAll("[data-countup]");
+  if (counters.length && "IntersectionObserver" in window) {
+    const cObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        cObs.unobserve(el);
+        const end = Number(el.getAttribute("data-countup") || 0);
+        const pre = el.getAttribute("data-prefix") || "";
+        const suf = el.getAttribute("data-suffix") || "";
+        const dur = 1250;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = pre + Math.round(end * eased).toLocaleString("es-ES") + suf;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.35 });
+    counters.forEach(function (el) { cObs.observe(el); });
+  }
+
+  const scrollEls = document.querySelectorAll("[data-scroll-y]");
+  if (scrollEls.length) {
+    let scTick = false;
+    function updateScrollParallax() {
+      scTick = false;
+      const vh = window.innerHeight || 800;
+      scrollEls.forEach(function (el) {
+        const rect = el.getBoundingClientRect();
+        const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+        const amp = Number(el.getAttribute("data-scroll-y") || 16);
+        el.style.setProperty("--sy", (progress * amp).toFixed(1) + "px");
+      });
+    }
+    window.addEventListener("scroll", function () {
+      if (!scTick) { scTick = true; requestAnimationFrame(updateScrollParallax); }
+    }, { passive: true });
+    updateScrollParallax();
+  }
+
+  const ticket = document.getElementById("ticket-3d");
+  if (ticket && matchMedia("(hover: hover)").matches) {
+    ticket.addEventListener("pointermove", function (e) {
+      const r = ticket.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      ticket.style.transform = "rotateX(" + ((0.5 - y) * 9).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 11).toFixed(2) + "deg)";
+      ticket.style.setProperty("--tx", (x * 100).toFixed(1) + "%");
+      ticket.style.setProperty("--ty", (y * 100).toFixed(1) + "%");
+    });
+    ticket.addEventListener("pointerleave", function () { ticket.style.transform = "rotateX(0deg) rotateY(0deg)"; });
+  }
+})();
+</script>
+</body>
+</html>

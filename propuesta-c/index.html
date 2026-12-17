@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Digitalmente — Masterclass en vivo · 28 de diciembre</title>
+<meta name="description" content="Masterclass en vivo el lunes 28 de diciembre con Andrea Gutiérrez: Canva UGC y TikTok Shop paso a paso desde la práctica real.">
+<meta name="theme-color" content="#FFFBF2">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Comienza el 2027 monetizando · Andrea Digitalmente">
+<meta property="og:description" content="Masterclass en vivo el lunes 28 de diciembre sobre Canva UGC y TikTok Shop.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/fotos/studio-dji.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFBF2;        /* Floral White oficial */
+  --ivory:#FFFAD3;        /* Citrusy Ivory oficial */
+  --peri:#B7CAFD;         /* Periwinkle oficial */
+  --brick:#B2001E;        /* Brick Red oficial */
+  --dragon:#FD3B93;       /* Dragonfruit oficial */
+  --ink:#190509;          /* Negro cálido tinta */
+  --muted:#5B474B;
+  --rule:rgba(25,5,9,.16);
+  --rule-hard:rgba(25,5,9,.85);
+
+  --display:'Bricolage Grotesque',-apple-system,sans-serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1240px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:clamp(15px,1vw,16px);
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--paper);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto;display:block}
+svg{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.mono{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+
+/* ── Nav arquitectónica (línea dura 1px, cero efectos falsos) ── */
+.nav{
+  position:sticky;top:0;z-index:90;
+  background:rgba(255,251,242,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule-hard);
+}
+.nav-in{
+  max-width:var(--wrap);margin-inline:auto;
+  padding:12px clamp(16px,4vw,40px);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.nav-logo{height:clamp(20px,2vw,24px);width:auto}
+.nav-links{display:none;gap:26px}
+@media(min-width:860px){.nav-links{display:flex}}
+.nav-links a{
+  text-decoration:none;font-size:13px;font-weight:500;color:var(--muted);
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--brick)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;
+  background:var(--ink);color:var(--paper);text-decoration:none;border-radius:2px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  white-space:nowrap;flex:none;
+  transition:background .2s;
+}
+.nav-cta:hover{background:var(--brick)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--brick)}
+
+/* ── Botones estilo estudio gráfico (nítidos, sin sombras falsas) ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:52px;padding:0 26px;border-radius:2px;border:1.5px solid var(--ink);
+  font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:-.01em;
+  text-decoration:none;cursor:pointer;
+  transition:background .24s var(--ease),color .24s,border-color .24s,transform .24s var(--ease);
+}
+.btn svg{transition:transform .24s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn-brick{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn-brick:hover{background:var(--ink);border-color:var(--ink)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ivory)}
+.btn-paper{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn-paper:hover{background:var(--ivory);border-color:var(--ivory)}
+
+/* ── 1. HERO: PÓSTER SUIZO MODERNO + VISOR FOTOGRÁFICO A SANGRE ── */
+.hero{border-bottom:1px solid var(--rule-hard)}
+.hero-top{
+  padding:clamp(22px,3.6vw,44px) 0 clamp(24px,3.5vw,38px);
+  border-bottom:1px solid var(--rule);
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  margin-bottom:clamp(16px,2.4vw,26px);color:var(--muted);
+}
+.hero-meta .tag-red{color:var(--brick)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:.96;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(40px,7.2vw,106px);font-weight:800;color:var(--ink)}
+h1 .hl{color:var(--brick)}
+h2{font-size:clamp(32px,4.8vw,64px);font-weight:800}
+h3{font-size:clamp(21px,2.2vw,28px);font-weight:700;line-height:1.12;letter-spacing:-.025em}
+
+/* Retícula editorial 2 columnas bajo el titular gigante */
+.hero-split{display:grid}
+@media(min-width:920px){
+  .hero-split{grid-template-columns:.92fr 1.08fr}
+}
+.hero-info{
+  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  padding:clamp(26px,4vw,48px) clamp(16px,4vw,40px);
+  padding-left:max(clamp(16px,4vw,40px),calc((100vw - var(--wrap)) / 2 + clamp(16px,4vw,40px)));
+  border-bottom:1px solid var(--rule);
+}
+@media(min-width:920px){
+  .hero-info{border-bottom:0;border-right:1px solid var(--rule-hard)}
+}
+.hero-p{font-size:clamp(16px,1.2vw,18.5px);color:var(--muted);max-width:40ch;margin:0}
+.hero-p strong{color:var(--ink);font-weight:600}
+
+.hero-cta-block{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.hero-price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hero-price-row b{font-family:var(--display);font-size:38px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.hero-price-row span{font-size:13px;color:var(--muted)}
+
+.hero-specs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  padding-top:20px;border-top:1px solid var(--rule);
+}
+.hero-specs div span{display:block;color:var(--muted);margin-bottom:3px}
+.hero-specs div strong{font-size:13.5px;font-weight:600}
+
+/* Visor fotográfico grande a sangre (cero marco de teléfono falso, cero estiramiento!) */
+.hero-gallery{
+  position:relative;display:flex;flex-direction:column;background:var(--ink);color:var(--paper);
+}
+.hg-stage{
+  position:relative;flex:1;min-height:clamp(340px,46vw,540px);overflow:hidden;
+}
+.hg-slide{
+  position:absolute;inset:0;opacity:0;transform:scale(1.04);
+  transition:opacity .65s var(--ease),transform 1s var(--ease);
+}
+.hg-slide.is-active{opacity:1;transform:scale(1);z-index:1}
+.hg-slide img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.hg-stage::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(25,5,9,.72) 100%);
+}
+.hg-video-btn{
+  position:absolute;left:20px;bottom:20px;z-index:4;
+  display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;
+  background:var(--paper);color:var(--ink);border:0;border-radius:2px;cursor:pointer;
+  font-family:var(--sans);font-size:13px;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.hg-video-btn:hover{background:var(--brick);color:#fff}
+.hg-video-btn .tri{
+  width:28px;height:28px;background:var(--ink);color:var(--paper);
+  display:grid;place-items:center;padding-left:2px;border-radius:2px;
+}
+.hg-video-btn:hover .tri{background:var(--paper);color:var(--brick)}
+
+.hg-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,251,242,.18);background:var(--ink);
+}
+.hg-tab{
+  padding:13px 10px;border:0;border-right:1px solid rgba(255,251,242,.14);
+  background:transparent;color:rgba(255,251,242,.62);cursor:pointer;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  text-align:left;transition:background .2s,color .2s;
+}
+.hg-tab:last-child{border-right:0}
+.hg-tab b{display:block;font-family:var(--sans);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;margin-top:2px;color:rgba(255,251,242,.85)}
+.hg-tab.is-active{background:var(--brick);color:var(--ivory)}
+.hg-tab.is-active b{color:#fff}
+
+@media(max-width:919px){
+  .hero-top{padding:18px 0 16px}
+  .hero-meta{margin-bottom:12px;gap:6px 12px}
+  .hero-gallery{order:-1}
+  .hg-stage{min-height:0;aspect-ratio:16/10;max-height:260px}
+  .hg-slide img{object-position:center 22%}
+  .hg-video-btn{left:12px;bottom:12px;padding:8px 13px 8px 9px;font-size:12px;gap:9px}
+  .hero-info{padding:20px 16px 26px;gap:18px}
+  .hero-cta-block{align-items:stretch;gap:10px}
+  .hero-cta-block .btn{width:100%}
+  .hero-specs{gap:10px;padding-top:16px}
+  .hg-tab{padding:9px 8px;font-size:9.5px}
+  .hg-tab b{font-size:11px}
+}
+
+/* ── 2. TEMARIO EN FILAS GRÁFICAS INTERACTIVAS (Estilo estudio, cero tarjetas IA) ── */
+.sec{padding-block:clamp(64px,8.5vw,116px);border-bottom:1px solid var(--rule-hard);position:relative}
+.sec-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;
+  margin-bottom:clamp(28px,4vw,44px);
+}
+.sec-head p{margin:0;color:var(--muted);max-width:38ch}
+
+.rows{border-top:1.5px solid var(--ink)}
+.row-item{
+  border-bottom:1px solid var(--rule-hard);
+  transition:background .3s var(--ease);
+}
+.row-item.is-open{background:var(--ivory)}
+.row-item[data-accent="peri"].is-open{background:var(--peri)}
+.row-btn{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:clamp(20px,2.8vw,30px) clamp(10px,2vw,20px);
+  display:grid;grid-template-columns:54px 1fr 28px;align-items:center;gap:14px;
+  color:var(--ink);
+}
+.row-btn .r-n{font-family:var(--mono);font-size:12px;color:var(--brick)}
+.row-btn .r-t{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.8vw,36px);letter-spacing:-.03em;line-height:1.05}
+.row-btn .r-plus{font-size:24px;font-weight:400;text-align:right;transition:transform .3s var(--ease)}
+.row-item.is-open .r-plus{transform:rotate(45deg);color:var(--brick)}
+.row-panel{
+  display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease);
+}
+.row-item.is-open .row-panel{grid-template-rows:1fr}
+.row-panel > div{overflow:hidden}
+.row-inner{
+  padding:0 clamp(14px,2vw,24px) 26px 68px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;
+}
+.row-inner p{margin:0;max-width:54ch;color:var(--muted);font-size:15.5px}
+.row-inner .mono{color:var(--ink)}
+@media(max-width:640px){
+  .row-btn{grid-template-columns:36px 1fr 22px;gap:10px;padding-inline:6px}
+  .row-inner{padding:0 10px 22px 46px}
+}
+
+/* Selector rápido de enfoque conectado al formulario */
+.focus-strip{
+  margin-top:32px;padding:22px clamp(18px,3vw,30px);
+  border:1.5px solid var(--ink);background:#fff;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+}
+.focus-btns{display:flex;flex-wrap:wrap;gap:8px}
+.focus-btn{
+  min-height:42px;padding:0 16px;border-radius:2px;border:1px solid var(--rule-hard);
+  background:transparent;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600;
+  cursor:pointer;transition:.2s;
+}
+.focus-btn.is-active{background:var(--ink);color:var(--ivory)}
+
+/* ── 3. QUIÉN ES ANDREA (Doble página editorial con foto enorme + cifra gigante) ── */
+.andrea-grid{display:grid;gap:clamp(28px,5vw,60px);align-items:center}
+@media(min-width:900px){.andrea-grid{grid-template-columns:1.04fr .96fr}}
+.andrea-pic{border:1.5px solid var(--ink);overflow:hidden;background:var(--ivory)}
+.andrea-pic img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;transition:transform .8s var(--ease)}
+.andrea-pic:hover img{transform:scale(1.03)}
+
+.big-num-box{
+  margin-top:26px;padding:22px 24px;border:1.5px solid var(--ink);background:var(--ivory);
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;
+}
+.big-num-box b{font-family:var(--display);font-size:clamp(40px,5vw,62px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--brick);font-variant-numeric:tabular-nums}
+.big-num-box span{font-size:13.5px;font-weight:500;color:var(--ink)}
+
+/* ── 4. CASO REAL YOLI Y CAROLINA (Póster oscuro alto contraste) ── */
+.sec-dark{background:var(--ink);color:var(--paper)}
+.dark-grid{display:grid;gap:clamp(28px,5vw,56px);align-items:center}
+@media(min-width:880px){.dark-grid{grid-template-columns:1.12fr .88fr}}
+.dark-quote{font-family:var(--display);font-weight:800;letter-spacing:-.035em;font-size:clamp(30px,4vw,52px);line-height:1.05;margin:14px 0 18px}
+.dark-quote span{color:var(--ivory)}
+.dark-vid{
+  border:1px solid rgba(255,251,242,.26);background:rgba(255,251,242,.04);
+}
+.dark-vid-box{
+  aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:24px;text-align:center;border-bottom:1px solid rgba(255,251,242,.18);
+}
+.dark-vid-foot{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+
+/* ── 5. BANDA ENERO (Rojo editorial puro) ── */
+.sec-enero{background:var(--brick);color:#fff;padding-block:clamp(48px,6vw,76px)}
+.enero-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.enero-grid h2{color:#fff;max-width:20ch}
+.enero-grid p{margin:10px 0 0;max-width:52ch;color:rgba(255,251,242,.9)}
+
+/* ── 6. FORMULARIO LISTA CALIFICADA (Limpio, arquitectónico) ── */
+.reg-wrap{max-width:840px;margin-inline:auto}
+.reg-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;
+  padding-bottom:22px;border-bottom:1.5px solid var(--ink);margin-bottom:28px;
+}
+.reg-price b{display:block;font-family:var(--display);font-size:44px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--brick)}
+.reg-price span{color:var(--muted)}
+
+.form-grid{display:grid;gap:18px 20px}
+@media(min-width:620px){.form-grid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1 / -1}
+.field label,.field .lbl{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.field input,.field select{
+  min-height:48px;padding:10px 14px;border-radius:2px;
+  border:1.5px solid rgba(25,5,9,.28);background:#fff;
+  font-family:var(--sans);font-size:15px;color:var(--ink);transition:border-color .2s;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brick)}
+.wa-row{display:grid;grid-template-columns:104px 1fr;gap:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;cursor:pointer}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills span{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:2px;
+  border:1.5px solid rgba(25,5,9,.28);background:#fff;font-size:13.5px;font-weight:500;transition:.18s;
+}
+.pills input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer}
+.consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--brick);flex:none}
+.exits{display:grid;gap:12px;margin-top:24px;padding-top:22px;border-top:1px solid var(--rule)}
+@media(min-width:620px){.exits{grid-template-columns:1.15fr .85fr}}
+.mc-status{margin-top:16px;padding:14px 18px;border-radius:2px;font-size:14px;font-weight:500}
+.mc-status.is-ok{background:#EEF7F1;color:#124D2A;border:1px solid #96DFB2}
+.mc-status.is-error{background:#FCECEF;color:var(--brick);border:1px solid #F0B6C0}
+.mc-status.is-loading{background:var(--ivory);color:var(--ink)}
+
+/* Footer */
+.foot{background:var(--paper);padding:40px 0 clamp(88px,10vw,56px)}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.foot-logo{height:22px;width:auto}
+.foot-links{display:flex;gap:20px}
+.foot-links a{text-decoration:none;color:var(--muted)}
+.foot-links a:hover{color:var(--brick)}
+.foot-legal{width:100%;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* Barra móvil ergonómica */
+.mobile-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  background:var(--paper);border-top:1.5px solid var(--ink);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  transform:translateY(110%);opacity:0;pointer-events:none;transition:.35s var(--ease);
+}
+.mobile-dock.is-shown{transform:none;opacity:1;pointer-events:auto}
+.mobile-dock b{display:block;font-family:var(--display);font-size:24px;font-weight:800;line-height:1}
+.mobile-dock .btn{min-height:44px;padding:0 18px;font-size:13px;flex:1;max-width:240px}
+@media(min-width:860px){.mobile-dock{display:none}}
+
+.prop-bar{
+  position:fixed;left:16px;bottom:16px;z-index:85;display:flex;align-items:center;gap:4px;
+  padding:5px 7px;border-radius:2px;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;
+}
+.prop-bar a{text-decoration:none;padding:4px 8px;color:rgba(255,251,242,.74)}
+.prop-bar a.active{background:var(--brick);color:#fff}
+@media(max-width:859px){
+  html{scroll-padding-top:106px}
+  body{padding-top:34px}
+  .nav{top:34px}
+  .prop-bar{
+    top:0;left:0;right:0;bottom:auto;height:34px;border-radius:0;
+    justify-content:center;gap:6px;padding:0 12px;opacity:1;
+    border-bottom:1px solid rgba(255,251,242,.16);
+  }
+}
+
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-reveal].is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Navegación principal">
+  <div class="nav-in">
+    <a href="#inicio" aria-label="Andrea Digitalmente">
+      <img class="nav-logo" src="../assets/logos/logo-horizontal.svg" alt="Andrea Digitalmente" width="180" height="24">
+    </a>
+    <div class="nav-links">
+      <a href="#temario">Temario</a>
+      <a href="#andrea">Andrea</a>
+      <a href="#alumnas">Alumnas</a>
+      <a href="#registro">Inscribirme</a>
+    </div>
+    <a class="nav-cta" href="#registro">Reservar · $37</a>
+  </div>
+  <div class="progress" data-progress></div>
+</nav>
+
+<main>
+  <!-- 1. HERO PÓSTER GRÁFICO + VISOR FOTOGRÁFICO -->
+  <header id="inicio" class="hero" data-hero>
+    <div class="hero-top">
+      <div class="wrap">
+        <div class="hero-meta mono">
+          <span class="tag-red">[ MASTERCLASS EN VIVO · 28.12.2026 ]</span>
+          <span data-countdown>EMPIEZA EN <b data-cd="d">00</b>D : <b data-cd="h">00</b>H : <b data-cd="m">00</b>M : <b data-cd="s">00</b>S</span>
+        </div>
+        <h1>Aprende Canva UGC<br>y TikTok Shop <span class="hl">en vivo.</span></h1>
+      </div>
+    </div>
+
+    <div class="hero-split">
+      <div class="hero-info">
+        <p class="hero-p">
+          Una clase directa y práctica con <strong>Andrea Gutiérrez</strong> para dejar de solo consumir redes y empezar a monetizarlas en 2027 — sin experiencia previa ni teoría vacía.
+        </p>
+
+        <div class="hero-cta-block">
+          <div class="hero-price-row">
+            <b>$37 USD</b>
+            <span>Pago único · En vivo + grabación + bonos</span>
+          </div>
+          <a class="btn btn-brick" href="#registro">
+            <span>Quiero mi lugar en la masterclass</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-specs">
+          <div><span class="mono">Fecha</span><strong>Lunes 28 dic</strong></div>
+          <div><span class="mono">Formato</span><strong>Vivo + grabación</strong></div>
+          <div><span class="mono">Enero</span><strong>Descuento academia</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-gallery">
+        <div class="hg-stage">
+          <div class="hg-slide is-active"><img src="../assets/fotos/monetiza-navidad.webp" alt="Andrea Gutiérrez — Monetiza tus redes" width="810" height="1080" fetchpriority="high"></div>
+          <div class="hg-slide"><img src="../assets/fotos/studio-dji.webp" alt="Andrea grabando con cámara DJI en estudio" width="1080" height="810" loading="lazy"></div>
+          <div class="hg-slide"><img src="../assets/fotos/ugc-rhode.webp" alt="Contenido Canva UGC real" width="810" height="1080" loading="lazy"></div>
+          <div class="hg-slide"><img src="../assets/fotos/ugc-skincare.webp" alt="Contenido práctico TikTok Shop" width="810" height="1080" loading="lazy"></div>
+          <button class="hg-video-btn" type="button" data-video-modal-open data-poster="../assets/fotos/studio-micro.webp">
+            <span class="tri" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span>Ver video de Andrea (&lt; 5 min)</span>
+          </button>
+        </div>
+        <div class="hg-bar" role="tablist" aria-label="Fotos de Andrea">
+          <button class="hg-tab is-active" type="button" data-g="0">01<b>28 Dic</b></button>
+          <button class="hg-tab" type="button" data-g="1">02<b>Estudio</b></button>
+          <button class="hg-tab" type="button" data-g="2">03<b>Canva UGC</b></button>
+          <button class="hg-tab" type="button" data-g="3">04<b>TikTok Shop</b></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. TEMARIO EN FILAS GRÁFICAS INTERACTIVAS -->
+  <section id="temario" class="sec">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="mono" style="color:var(--brick);display:block;margin-bottom:10px">[ 01 · TEMARIO ]</span>
+          <h2>Qué vas a aprender<br>ese lunes.</h2>
+        </div>
+        <p>Toca cada bloque para ver lo que te llevas en tu pase de $37 USD.</p>
+      </div>
+
+      <div class="rows" data-reveal>
+        <div class="row-item is-open">
+          <button class="row-btn" type="button" aria-expanded="true"><span class="r-n">01</span><span class="r-t">Canva UGC paso a paso</span><span class="r-plus">+</span></button>
+          <div class="row-panel"><div><div class="row-inner">
+            <p>Cómo estructurar y producir piezas reales para marcas usando Canva y tu teléfono, sin necesitar miles de seguidores.</p>
+            <span class="mono">Principiantes · Práctico</span>
+          </div></div></div>
+        </div>
+        <div class="row-item" data-accent="peri">
+          <button class="row-btn" type="button" aria-expanded="false"><span class="r-n">02</span><span class="r-t">TikTok Shop desde cero</span><span class="r-plus">+</span></button>
+          <div class="row-panel"><div><div class="row-inner">
+            <p>Qué tipo de videos naturales generan comisiones reales recomendando productos, sin parecer un anuncio tradicional.</p>
+            <span class="mono">Comisiones reales</span>
+          </div></div></div>
+        </div>
+        <div class="row-item">
+          <button class="row-btn" type="button" aria-expanded="false"><span class="r-n">03</span><span class="r-t">Tu hoja de ruta para 2027</span><span class="r-plus">+</span></button>
+          <div class="row-panel"><div><div class="row-inner">
+            <p>Qué priorizar primero según tu tiempo actual y qué errores evitar para pasar de consumir redes a ejecutar con orden.</p>
+            <span class="mono">En vivo con Andrea</span>
+          </div></div></div>
+        </div>
+        <div class="row-item" data-accent="peri">
+          <button class="row-btn" type="button" aria-expanded="false"><span class="r-n">04</span><span class="r-t">Grabación, bonos y ventaja enero</span><span class="r-plus">+</span></button>
+          <div class="row-panel"><div><div class="row-inner">
+            <p>Si no puedes asistir en vivo, te queda la grabación completa + los bonos prácticos + descuento especial para mi academia en enero.</p>
+            <span class="mono">Incluido en $37 USD</span>
+          </div></div></div>
+        </div>
+      </div>
+
+      <div class="focus-strip" data-reveal>
+        <div>
+          <span class="mono" style="color:var(--brick)">Preselecciona tu interés para el registro</span>
+          <strong style="display:block;font-size:15px;margin-top:2px" id="f-msg">¿Con qué habilidad quieres empezar?</strong>
+        </div>
+        <div class="focus-btns">
+          <button class="focus-btn is-active" type="button" data-pick="Canva UGC">Canva UGC</button>
+          <button class="focus-btn" type="button" data-pick="TikTok Shop">TikTok Shop</button>
+          <button class="focus-btn" type="button" data-pick="Ambas">Ambas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. QUIÉN ES ANDREA -->
+  <section id="andrea" class="sec">
+    <div class="wrap andrea-grid">
+      <div class="andrea-pic" data-reveal>
+        <img src="../assets/fotos/studio-dji.webp" alt="Andrea Gutiérrez en su estudio" width="1080" height="810" loading="lazy">
+      </div>
+      <div data-reveal>
+        <span class="mono" style="color:var(--brick);display:block;margin-bottom:10px">[ 02 · QUIÉN TE ENSEÑA ]</span>
+        <h2>Hola, soy Andrea Gutiérrez.</h2>
+        <p style="margin:18px 0 14px;color:var(--muted);max-width:48ch">
+          Soy creadora de contenido y enseño a personas que pasan horas en redes sociales a dar el paso y empezar a monetizarlas con habilidades concretas como <strong style="color:var(--ink)">Canva UGC y TikTok Shop</strong>.
+        </p>
+        <p style="margin:0;color:var(--muted);max-width:48ch">
+          Enseño desde la práctica y no desde la teoría, acompaño de cerca a mis alumnas y nunca vendo falsas expectativas.
+        </p>
+        <div class="big-num-box">
+          <b data-countup="130000" data-prefix="+$">+$130.000</b>
+          <span>USD facturados con sus redes sociales</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASO REAL: YOLI Y CAROLINA -->
+  <section id="alumnas" class="sec sec-dark">
+    <div class="wrap dark-grid">
+      <div data-reveal>
+        <span class="mono" style="color:var(--ivory)">[ 03 · CASO REAL · ESPAÑA ]</span>
+        <p class="dark-quote">
+          Yoli y Carolina superan hoy los <span data-countup="1500" data-prefix="$" data-suffix=" USD / mes">$1.500 USD / mes</span> con Canva UGC.
+        </p>
+        <p style="color:rgba(255,251,242,.74);max-width:46ch;margin:0">
+          Empezaron sin experiencia previa, aplicaron el método práctico paso a paso y construyeron un ingreso real desde España.
+        </p>
+      </div>
+      <div class="dark-vid" data-reveal>
+        <div class="dark-vid-box">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="var(--ivory)" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 14.5v-9l6 4.5z"/></svg>
+          <strong style="font-family:var(--display);font-size:20px">Video testimonio · Yoli y Carolina</strong>
+          <span style="font-size:12.5px;opacity:.72">Listo para cargar el video grabado en <code>TESTIMONIOS/</code></span>
+        </div>
+        <div class="dark-vid-foot">
+          <span>Yoli y Carolina · España</span>
+          <span class="mono" style="color:var(--ivory)">+$1.500 USD/MES</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BENEFICIO DE ENERO -->
+  <section class="sec sec-enero">
+    <div class="wrap enero-grid" data-reveal>
+      <div>
+        <span class="mono" style="color:var(--ivory);display:block;margin-bottom:8px">[ 04 · SOLO PARA INSCRITAS ]</span>
+        <h2>Descuento especial para mi academia en enero.</h2>
+        <p>Todas las personas que entren a la masterclass del lunes 28 de diciembre reciben acceso preferente y un descuento exclusivo en el lanzamiento de enero.</p>
+      </div>
+      <a class="btn btn-paper" href="#registro">
+        <span>Quiero mi lugar en la masterclass</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. FORMULARIO LISTA CALIFICADA -->
+  <section id="registro" class="sec">
+    <div class="wrap reg-wrap" data-reveal>
+      <div class="reg-head">
+        <div>
+          <span class="mono" style="color:var(--brick);display:block;margin-bottom:8px">[ 05 · LISTA CALIFICADA ]</span>
+          <h2>Reserva tu lugar.</h2>
+        </div>
+        <div class="reg-price">
+          <b>$37</b>
+          <span class="mono">USD · Pago único</span>
+        </div>
+      </div>
+
+      <form data-mc-form novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="sc-nombre">Nombre</label><input id="sc-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="given-name" required></div>
+          <div class="field"><label for="sc-correo">Correo electrónico</label><input id="sc-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required></div>
+          <div class="field">
+            <label for="sc-wa">WhatsApp con prefijo</label>
+            <div class="wa-row">
+              <select name="whatsapp_prefijo" aria-label="Prefijo de país" required>
+                <option value="+34">+34 ES</option><option value="+1">+1 US/DO</option><option value="+52">+52 MX</option>
+                <option value="+57">+57 CO</option><option value="+58">+58 VE</option><option value="+54">+54 AR</option>
+                <option value="+56">+56 CL</option><option value="+51">+51 PE</option><option value="+507">+507 PA</option>
+              </select>
+              <input id="sc-wa" name="whatsapp" type="tel" placeholder="600 000 000" required>
+            </div>
+          </div>
+          <div class="field"><label for="sc-ig">Usuario de Instagram</label><input id="sc-ig" name="instagram" type="text" placeholder="@tuusuario" required></div>
+          <div class="field"><label for="sc-pais">País</label><input id="sc-pais" name="pais" type="text" placeholder="España, México, Colombia…" required></div>
+          <div class="field"><label for="sc-tz">Zona horaria</label><input id="sc-tz" name="zona_horaria" type="text" placeholder="Europe/Madrid" required></div>
+          <div class="field full">
+            <span class="lbl">¿Ya ganas dinero con tus redes?</span>
+            <div class="pills">
+              <label><input type="radio" name="ya_gana_dinero" value="No" required><span>Todavía no</span></label>
+              <label><input type="radio" name="ya_gana_dinero" value="Menos de 500 USD al mes"><span>Menos de $500 USD/mes</span></label>
+              <label><input type="radio" name="ya_gana_dinero" value="Más de 500 USD al mes"><span>Más de $500 USD/mes</span></label>
+            </div>
+          </div>
+          <div class="field full">
+            <span class="lbl">¿Qué te interesa más?</span>
+            <div class="pills">
+              <label><input type="radio" name="interes" value="Canva UGC" checked required><span>Canva UGC</span></label>
+              <label><input type="radio" name="interes" value="TikTok Shop"><span>TikTok Shop</span></label>
+              <label><input type="radio" name="interes" value="Ambas"><span>Ambas</span></label>
+            </div>
+          </div>
+          <div class="field full">
+            <label class="consent"><input type="checkbox" name="consentimiento" required><span>Acepto recibir el acceso a la clase, el link de pago y recordatorios por correo y WhatsApp de Andrea Digitalmente.</span></label>
+          </div>
+        </div>
+
+        <div class="exits">
+          <button class="btn btn-brick" type="submit" data-submit-mode="pagar_ahora"><span>Reservar y pagar ahora ($37)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn-line" type="submit" data-submit-mode="recibir_link"><span>Guardar y recibir link</span></button>
+        </div>
+        <div class="mc-status" data-form-status role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <img class="foot-logo" src="../assets/logos/logo-horizontal.svg" alt="Andrea Digitalmente" width="165" height="22" loading="lazy">
+      <div class="foot-links mono">
+        <a href="https://www.instagram.com/andreadigitalmente/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@andreadigitalmente" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61589657245956" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Andrea Digitalmente · Todos los derechos reservados.</span>
+      <span>Aviso legal y política de privacidad · Datos fiscales pendientes de confirmación.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-dock" data-sticky-cta>
+  <div><b>$37</b><span class="mono" style="color:var(--muted)">28 DIC · EN VIVO</span></div>
+  <a class="btn btn-brick" href="#registro"><span>Quiero mi lugar</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+
+<nav class="prop-bar" aria-label="Cambiar propuesta">
+  <a href="../propuestas.html">Propuestas</a>
+  <a href="../propuesta-a/">A</a>
+  <a href="../propuesta-b/">B</a>
+  <a class="active" href="../propuesta-c/">C</a>
+</nav>
+
+<script src="../assets/mc-core.js"></script>
+<script>
+(function () {
+  /* Visor fotográfico del hero */
+  const slides = document.querySelectorAll(".hg-slide");
+  const tabs = document.querySelectorAll(".hg-tab");
+  let idx = 0, timer = null;
+  function go(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle("is-active", i === idx); });
+    tabs.forEach(function (t, i) { t.classList.toggle("is-active", i === idx); });
+  }
+  function run() {
+    clearInterval(timer);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer = setInterval(function () { go(idx + 1); }, 4500);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { go(Number(t.getAttribute("data-g") || 0)); run(); });
+  });
+  run();
+
+  /* Filas gráficas interactivas del temario */
+  document.querySelectorAll(".row-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const item = btn.closest(".row-item");
+      const open = item.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* Pre-selección de interés sincronizada con el formulario */
+  const msg = document.getElementById("f-msg");
+  document.querySelectorAll(".focus-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const val = btn.getAttribute("data-pick");
+      document.querySelectorAll(".focus-btn").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      if (msg) msg.textContent = "Listo: \"" + val + "\" ya quedó marcado en tu registro ↓";
+      window.dispatchEvent(new CustomEvent("andrea:select-interest", { detail: { value: val } }));
+    });
+  });
+
+  /* Count-up */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        obs.unobserve(el);
+        const end = Number(el.getAttribute("data-countup") || 0);
+        const pre = el.getAttribute("data-prefix") || "";
+        const suf = el.getAttribute("data-suffix") || "";
+        const t0 = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / 1200);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = pre + Math.round(end * eased).toLocaleString("es-ES") + suf;
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll("[data-countup]").forEach(function (el) { obs.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
